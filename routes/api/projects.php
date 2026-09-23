@@ -3,12 +3,14 @@
 declare(strict_types=1);
 
 use App\Http\Api\Controllers\Projects\StoreController;
+use App\Http\Api\Controllers\Projects\UpdateController;
 use App\Http\Api\Resources\ProjectResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Project;
 use App\Support\Pagination;
 use Illuminate\Support\Facades\Route;
 
+// Get all projects
 Route::get("/", function () {
     $projects = Pagination::simple(Project::query());
 
@@ -17,4 +19,10 @@ Route::get("/", function () {
     );
 })->name("index");
 
+// Create a new project
 Route::post("/", StoreController::class)->name("store");
+
+// Edit a project
+Route::put("/{project}", UpdateController::class)
+    ->whereUlid("project")
+    ->name("update");
