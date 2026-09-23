@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Projects\StoreController;
 use App\Http\Api\Resources\ProjectResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Project;
@@ -15,3 +16,5 @@ Route::get("/", function () {
         data: ProjectResource::collection($projects),
     );
 })->name("index");
+
+Route::post("/", StoreController::class)->name("store");
