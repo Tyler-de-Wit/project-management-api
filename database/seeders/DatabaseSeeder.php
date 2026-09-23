@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
     {
         $this->call([
             TaskSeeder::class,
+            ProjectSeeder::class,
         ]);
 
         User::factory()->create([
