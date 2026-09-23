@@ -11,6 +11,7 @@ Route::prefix('v1')->group(static function (): void {
 
     Route::middleware(['auth:sanctum'])->group(static function (): void {
         Route::prefix('users')->group(base_path(path: 'routes/api/users.php'));
+        Route::prefix('projects')->group(base_path(path: 'routes/api/projects.php'));
         Route::prefix('tasks')->group(base_path(path: 'routes/api/tasks.php'));
         Route::prefix('attachments')->group(base_path(path: 'routes/api/attachments.php'));
     });
