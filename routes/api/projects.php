@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Projects\ShowController;
 use App\Http\Api\Controllers\Projects\StoreController;
 use App\Http\Api\Controllers\Projects\UpdateController;
 use App\Http\Api\Resources\ProjectResource;
@@ -26,3 +27,8 @@ Route::post("/", StoreController::class)->name("store");
 Route::put("/{project}", UpdateController::class)
     ->whereUlid("project")
     ->name("update");
+
+// Get a single project
+Route::get("/{project}", ShowController::class)
+    ->whereUlid("project")
+    ->name("show");
