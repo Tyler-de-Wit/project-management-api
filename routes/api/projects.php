@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Projects\DeleteController;
 use App\Http\Api\Controllers\Projects\ShowController;
 use App\Http\Api\Controllers\Projects\StoreController;
 use App\Http\Api\Controllers\Projects\UpdateController;
@@ -32,3 +33,8 @@ Route::put("/{project}", UpdateController::class)
 Route::get("/{project}", ShowController::class)
     ->whereUlid("project")
     ->name("show");
+
+// Delete a project
+Route::delete("/{project}", DeleteController::class)
+    ->whereUlid("project")
+    ->name("delete");
