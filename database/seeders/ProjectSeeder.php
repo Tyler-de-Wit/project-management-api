@@ -12,6 +12,6 @@ class ProjectSeeder extends Seeder
      */
     public function run(): void
     {
-        Project::factory()->count(2)->create();
+        Project::factory()->count(3)->create();
     }
 }
