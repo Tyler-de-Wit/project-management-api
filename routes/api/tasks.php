@@ -8,21 +8,43 @@ use App\Http\Api\Controllers\Tasks\StoreController;
 use App\Http\Api\Controllers\Tasks\UpdateController;
 use App\Http\Api\Resources\TaskResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
+use App\Models\Project;
 use App\Models\Task;
 use App\Support\Pagination;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    $tasks = Pagination::simple(
-        Task::query()->with(['user']),
-    );
+// Get all tasks
+Route::get("/", function () {
+    $tasks = Pagination::simple(Task::query()->with(["user"]));
 
     return new PaginatedCollectionResponse(
         data: TaskResource::collection($tasks),
     );
-})->name('index');
+})->name("index");
 
-Route::post('/', StoreController::class)->name('store');
-Route::put('/{task}', UpdateController::class)->whereUlid('task')->name('update');
-Route::get('/{task}', ShowController::class)->whereUlid('task')->name('show');
-Route::delete('/{task}', DeleteController::class)->whereUlid('task')->name('delete');
+// Create a new task
+Route::post("/", StoreController::class)->name("store");
+
+// Edit a task
+Route::put("/{task}", UpdateController::class)
+    ->whereUlid("task")
+    ->name("update");
+
+// Get a single task
+Route::get("/{task}", ShowController::class)->whereUlid("task")->name("show");
+
+// Delete a task
+Route::delete("/{task}", DeleteController::class)
+    ->whereUlid("task")
+    ->name("delete");
+
+// Get all of a project's tasks
+Route::get("/projects/{project}", function (Project $project) {
+    $tasks = $project->tasks()->get();
+
+    return new PaginatedCollectionResponse(
+        data: TaskResource::collection($tasks),
+    );
+})
+    ->whereUlid("project")
+    ->name("projectTasks");
