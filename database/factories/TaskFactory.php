@@ -16,7 +16,7 @@ final class TaskFactory extends Factory
     public function definition(): array
     {
         return [
-            // 'project_id' => Project::factory(),
+            'project_id' => Project::factory(),
             'assigned_to' => null,
             'name' => fake()->sentence(3),
             'description' => fake()->paragraph(3),

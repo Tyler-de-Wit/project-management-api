@@ -24,7 +24,7 @@ final class Task extends Model
      * @var list<string>
      */
     protected $fillable = [
-        // 'project_id',
+        'project_id',
         'assigned_to',
         'name',
         'description',
