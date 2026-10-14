@@ -26,8 +26,8 @@ final class StoreProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["string"],
-            "description" => ["string"],
+            "name" => ["required", "string"],
+            "description" => ["required", "string"],
         ];
     }
 
