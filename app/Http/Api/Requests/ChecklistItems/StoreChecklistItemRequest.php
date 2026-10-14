@@ -39,7 +39,7 @@ final class StoreChecklistItemRequest extends FormRequest
 
         return new NewChecklistItem(
             label: (string) $data["label"],
-            completed: (int) $data["completed"],
+            completed: (bool) $data["completed"],
         );
     }
 }
