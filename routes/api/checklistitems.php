@@ -1,0 +1,18 @@
+<?php
+
+declare(strict_types=1);
+
+use App\Http\Api\Resources\ChecklistItemResource;
+use App\Http\Api\Responses\PaginatedCollectionResponse;
+use App\Models\ChecklistItem;
+use App\Support\Pagination;
+use Illuminate\Support\Facades\Route;
+
+// Get all checklist items
+Route::get("/", function () {
+    $checklistItems = Pagination::simple(ChecklistItem::query());
+
+    return new PaginatedCollectionResponse(
+        data: ChecklistItemResource::collection($checklistItems),
+    );
+})->name("index");
