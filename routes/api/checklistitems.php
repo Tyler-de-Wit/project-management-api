@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\ChecklistItems\StoreController;
 use App\Http\Api\Resources\ChecklistItemResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\ChecklistItem;
@@ -18,3 +19,6 @@ Route::get("/", function () {
         data: ChecklistItemResource::collection($checklistItems),
     );
 })->name("index");
+
+// Create a new checklist item
+Route::post("/", StoreController::class)->name("store");
