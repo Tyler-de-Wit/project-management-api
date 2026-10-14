@@ -12,14 +12,16 @@ final class DeleteProject implements ShouldQueue
 {
     use Queueable;
 
-    public function __construct(public readonly Project $project)
-    {
-        // Delete project from projects table
-        $this->project->delete();
+    public function __construct(public readonly Project $project) {}
 
+    public function handle(): void
+    {
         // Remove that project's id from all tasks that it belonged to in the tasks table
-        $project->tasks()->update([
+        $this->project->tasks()->update([
             "project_id" => null,
         ]);
+
+        // Delete project from projects table
+        $this->project->delete();
     }
 }
