@@ -15,7 +15,7 @@ use Illuminate\Support\Facades\Route;
 
 // Get all tasks
 Route::get("/", function () {
-    $tasks = Pagination::simple(Task::query()->with(["user"]));
+    $tasks = Pagination::simple(Task::query()->with(["user", "project"]));
 
     return new PaginatedCollectionResponse(
         data: TaskResource::collection($tasks),
