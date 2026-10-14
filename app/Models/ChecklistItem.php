@@ -23,7 +23,7 @@ final class ChecklistItem extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = ["label", "completed"];
+    protected $fillable = ["label", "completed", "task_id"];
 
     /** @var list<string> */
     protected $hidden = ["_id"];
