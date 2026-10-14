@@ -5,9 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Api\Requests\ChecklistItems;
 
 use App\Http\Payloads\ChecklistItems\NewChecklistItem;
+use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 final class StoreChecklistItemRequest extends FormRequest
 {
@@ -28,8 +28,19 @@ final class StoreChecklistItemRequest extends FormRequest
     {
         return [
             "label" => ["required", "string"],
-            "completed" => ["required", "integer", "between:0,1"],
-            "task_id" => ["required", Rule::exists("tasks", "id")],
+            "completed" => [
+                "required",
+                function (
+                    string $attribute,
+                    mixed $value,
+                    Closure $fail,
+                ): void {
+                    if (!in_array($value, [0, 1], true)) {
+                        $fail("The {$attribute} field must be either 0 or 1.");
+                    }
+                },
+            ],
+            "task_id" => ["required", "exists:tasks,_id"],
         ];
     }
 
@@ -39,7 +50,8 @@ final class StoreChecklistItemRequest extends FormRequest
 
         return new NewChecklistItem(
             label: (string) $data["label"],
-            completed: (bool) $data["completed"],
+            completed: (int) $data["completed"],
+            taskId: (string) $data["task_id"],
         );
     }
 }
