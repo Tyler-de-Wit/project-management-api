@@ -10,7 +10,9 @@ use Illuminate\Support\Facades\Route;
 
 // Get all checklist items
 Route::get("/", function () {
-    $checklistItems = Pagination::simple(ChecklistItem::query());
+    $checklistItems = Pagination::simple(
+        ChecklistItem::query()->with(["task"]),
+    );
 
     return new PaginatedCollectionResponse(
         data: ChecklistItemResource::collection($checklistItems),
