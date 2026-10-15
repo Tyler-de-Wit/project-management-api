@@ -23,16 +23,24 @@ final class Project extends Model
     /**
      * @var list<string>
      */
-    protected $fillable = [
-        "name",
-        "description",
-    ];
+    protected $fillable = ["name", "description"];
 
     /** @var list<string> */
     protected $hidden = ["_id"];
 
+    /**
+     * Get the tasks that belong to this project.
+     */
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, "project_id", "_id");
+    }
+
+    /**
+     * Get the milestones that belong to this project.
+     */
+    public function milestones(): HasMany
+    {
+        return $this->hasMany(Milestone::class);
     }
 }
