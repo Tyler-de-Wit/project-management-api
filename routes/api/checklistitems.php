@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\ChecklistItems\ShowController;
 use App\Http\Api\Controllers\ChecklistItems\UpdateController;
 use App\Http\Api\Controllers\ChecklistItems\StoreController;
 use App\Http\Api\Resources\ChecklistItemResource;
@@ -26,5 +27,10 @@ Route::post("/", StoreController::class)->name("store");
 
 // Edit a checklist item
 Route::put("/{checklist_item}", UpdateController::class)
-    ->whereUlid("checklist-item")
+    ->whereUlid("checklist_item")
     ->name("update");
+
+// Get a single checklist item
+Route::get("/{checklist_item}", ShowController::class)
+    ->whereUlid("checklist_item")
+    ->name("show");
