@@ -76,6 +76,6 @@ final class Task extends Model
      */
     public function checklistItems(): HasMany
     {
-        return $this->hasMany(ChecklistItem::class, "task_id", "_id");
+        return $this->hasMany(ChecklistItem::class);
     }
 }
