@@ -25,6 +25,6 @@ Route::get("/", function () {
 Route::post("/", StoreController::class)->name("store");
 
 // Edit a checklist item
-Route::put("/{checklist-item}", UpdateController::class)
+Route::put("/{checklist_item}", UpdateController::class)
     ->whereUlid("checklist-item")
     ->name("update");
