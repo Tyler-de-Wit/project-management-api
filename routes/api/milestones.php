@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 
 // Get all milestones
 Route::get("/", function () {
-    $milestones = Pagination::simple(Milestone::query());
+    $milestones = Pagination::simple(Milestone::query()->with(["project"]));
 
     return new PaginatedCollectionResponse(
         data: MilestoneResource::collection($milestones),
