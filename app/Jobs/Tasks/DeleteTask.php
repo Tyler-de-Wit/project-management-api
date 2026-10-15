@@ -19,15 +19,21 @@ final class DeleteTask implements ShouldQueue
 
     public function handle(AttachmentStorageService $attachmentStorage): void
     {
-        // TODO What else needs to be deleted
-
         /** @var Collection<int, Attachment> $attachments */
         $attachments = $this->task->attachments()->get();
-        $attachments->each(function (Attachment $attachment) use ($attachmentStorage): void {
+        $attachments->each(function (Attachment $attachment) use (
+            $attachmentStorage,
+        ): void {
             $attachmentStorage->delete($attachment);
             $attachment->delete();
         });
 
+        // Remove the task's id from all checklist items that it belonged to in the checklist_items table
+        $this->task->checklistItems()->update([
+            "task_id" => null,
+        ]);
+
+        // Delete task from tasks table
         $this->task->delete();
     }
 }
