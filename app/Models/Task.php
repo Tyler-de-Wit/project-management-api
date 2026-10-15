@@ -8,6 +8,7 @@ use App\Models\Concerns\HasMongoUlidKey;
 use Database\Factories\TaskFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use MongoDB\Laravel\Eloquent\Model;
 
@@ -46,18 +47,35 @@ final class Task extends Model
         ];
     }
 
+    /**
+     * Get the user that this task is assigned to.
+     */
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class, "assigned_to", "_id");
     }
 
+    /**
+     * Get the project that this task is assigned to.
+     */
     public function project()
     {
         return $this->belongsTo(Project::class);
     }
 
+    /**
+     * Get all attachments that belong to a task.
+     */
     public function attachments(): MorphMany
     {
         return $this->morphMany(Attachment::class, "attachmentable");
+    }
+
+    /**
+     * Get all checklist items that belong to a task.
+     */
+    public function checklistItems(): HasMany
+    {
+        return $this->hasMany(ChecklistItem::class, "task_id", "_id");
     }
 }
