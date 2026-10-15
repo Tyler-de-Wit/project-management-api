@@ -29,7 +29,7 @@ final class ChecklistItemResource extends JsonResource
             "id" => $this->id,
             "label" => $this->label,
             "completed" => $this->completed,
-            "task_id" => $this->whenLoaded("task")->id,
+            "task_id" => $this->whenLoaded("task", fn($task) => $task->id),
         ];
     }
 }
