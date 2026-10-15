@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             TaskSeeder::class,
             ChecklistItemSeeder::class,
+            MilestoneSeeder::class,
         ]);
     }
 }
