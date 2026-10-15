@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\ChecklistItems\DeleteController;
 use App\Http\Api\Controllers\ChecklistItems\ShowController;
 use App\Http\Api\Controllers\ChecklistItems\UpdateController;
 use App\Http\Api\Controllers\ChecklistItems\StoreController;
@@ -34,3 +35,8 @@ Route::put("/{checklist_item}", UpdateController::class)
 Route::get("/{checklist_item}", ShowController::class)
     ->whereUlid("checklist_item")
     ->name("show");
+
+// Delete a checklist item
+Route::delete("/{checklist_item}", DeleteController::class)
+    ->whereUlid("checklist_item")
+    ->name("delete");
