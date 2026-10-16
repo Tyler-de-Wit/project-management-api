@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Http\Api\Requests\Milestones;
+
+use App\Http\Payloads\Milestones\NewMilestone;
+use App\Models\Milestone;
+use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Foundation\Http\FormRequest;
+
+final class UpdateMilestoneRequest extends FormRequest
+{
+    /**
+     * Determine if the user is authorized to make this request.
+     */
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array<string, ValidationRule|array<mixed>|string>
+     */
+    public function rules(): array
+    {
+        return [
+            "project_id" => ["sometimes", "required", "exists:projects,_id"],
+            "title" => ["sometimes", "required", "string"],
+            "description" => ["sometimes", "required", "string"],
+            "due_date" => [
+                "sometimes",
+                "required",
+                "string",
+                "date_format:Y-m-d",
+            ],
+            "completed_at" => ["nullable", "string", "date_format:Y-m-d"],
+        ];
+    }
+
+    public function payload(Milestone $milestone): NewMilestone
+    {
+        $data = $this->validated();
+
+        return new NewMilestone(
+            projectId: $data["project_id"],
+            title: (string) $data["title"],
+            description: (string) $data["description"],
+            dueDate: $data["due_date"],
+            completedAt: $data["completed_at"],
+        );
+    }
+}
