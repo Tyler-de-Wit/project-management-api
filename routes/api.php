@@ -15,6 +15,7 @@ Route::prefix('v1')->group(static function (): void {
         Route::prefix('tasks')->group(base_path(path: 'routes/api/tasks.php'));
         Route::prefix('checklist-items')->group(base_path(path: 'routes/api/checklistitems.php'));
         Route::prefix('milestones')->group(base_path(path: 'routes/api/milestones.php'));
+        Route::prefix('comments')->group(base_path(path: 'routes/api/comments.php'));
         Route::prefix('attachments')->group(base_path(path: 'routes/api/attachments.php'));
     });
 });
