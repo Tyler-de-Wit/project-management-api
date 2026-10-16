@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Comments\StoreController;
 use App\Http\Api\Resources\CommentResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Comment;
@@ -16,3 +17,6 @@ Route::get("/", function () {
         data: CommentResource::collection($comments),
     );
 })->name("index");
+
+// Create a new comment
+Route::post("/", StoreController::class)->name("store");
