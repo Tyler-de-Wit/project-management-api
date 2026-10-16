@@ -6,6 +6,7 @@ use App\Http\Api\Controllers\Milestones\StoreController;
 use App\Http\Api\Resources\MilestoneResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Milestone;
+use App\Models\Project;
 use App\Support\Pagination;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,17 @@ Route::get("/", function () {
         data: MilestoneResource::collection($milestones),
     );
 })->name("index");
+
+// Get all of a project's milestones
+Route::get("/projects/{project}", function (Project $project) {
+    $milestones = $project->milestones()->get();
+
+    return new PaginatedCollectionResponse(
+        data: MilestoneResource::collection($milestones),
+    );
+})
+    ->whereUlid("project")
+    ->name("project.milestones");
 
 // Create a new milestone
 Route::post("/", StoreController::class)->name("store");
