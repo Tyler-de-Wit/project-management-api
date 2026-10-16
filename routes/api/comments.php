@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Comments\UpdateController;
 use App\Http\Api\Controllers\Comments\StoreController;
 use App\Http\Api\Resources\CommentResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
@@ -44,3 +45,9 @@ Route::get("/tasks/{task}", function (Task $task) {
 
 // Create a new comment
 Route::post("/", StoreController::class)->name("store");
+
+// Edit a comment
+Route::put("/{comment}", UpdateController::class)
+    ->whereUlid("comment")
+    ->name("update");
+
