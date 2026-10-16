@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Milestones\StoreController;
 use App\Http\Api\Resources\MilestoneResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Milestone;
@@ -16,3 +17,6 @@ Route::get("/", function () {
         data: MilestoneResource::collection($milestones),
     );
 })->name("index");
+
+// Create a new milestone
+Route::post("/", StoreController::class)->name("store");
