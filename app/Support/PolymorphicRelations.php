@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Support;
 
+use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -32,6 +33,7 @@ final class PolymorphicRelations
     {
         return [
             self::ATTACHMENTABLE_TASK => Task::class,
+            self::ATTACHMENTABLE_PROJECT => Project::class,
         ];
     }
 
