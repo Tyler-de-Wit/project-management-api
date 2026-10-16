@@ -46,4 +46,12 @@ final class User extends Authenticatable
     {
         return $this->hasMany(Task::class, "assigned_to", "_id");
     }
+
+    /**
+     * Get all comments that belong to a user.
+     */
+    public function comments(): HasMany
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

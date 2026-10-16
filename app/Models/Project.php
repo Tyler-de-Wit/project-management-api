@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-use MongoDB\Laravel\Eloquent\Model;
+use App\Models\Concerns\HasMongoUlidKey;
 use App\Models\Task;
 use Database\Factories\ProjectFactory;
-use App\Models\Concerns\HasMongoUlidKey;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use MongoDB\Laravel\Eloquent\Model;
 
 final class Project extends Model
 {
@@ -42,5 +43,13 @@ final class Project extends Model
     public function milestones(): HasMany
     {
         return $this->hasMany(Milestone::class);
+    }
+
+    /**
+     * Get the comments that belong to this project.
+     */
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, "commentable");
     }
 }

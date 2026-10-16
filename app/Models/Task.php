@@ -78,4 +78,12 @@ final class Task extends Model
     {
         return $this->hasMany(ChecklistItem::class);
     }
+
+    /**
+     * Get the comments that belong to this task.
+     */
+    public function comments(): MorphMany
+    {
+        return $this->morphMany(Comment::class, "commentable");
+    }
 }
