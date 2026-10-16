@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Comments\ShowController;
 use App\Http\Api\Controllers\Comments\UpdateController;
 use App\Http\Api\Controllers\Comments\StoreController;
 use App\Http\Api\Resources\CommentResource;
@@ -51,3 +52,7 @@ Route::put("/{comment}", UpdateController::class)
     ->whereUlid("comment")
     ->name("update");
 
+// Get a single comment
+Route::get("/{comment}", ShowController::class)
+    ->whereUlid("comment")
+    ->name("show");
