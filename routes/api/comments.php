@@ -7,6 +7,7 @@ use App\Http\Api\Resources\CommentResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Comment;
 use App\Models\Project;
+use App\Models\Task;
 use App\Support\Pagination;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,17 @@ Route::get("/projects/{project}", function (Project $project) {
 })
     ->whereUlid("project")
     ->name("project.comments");
+
+// Get all of a task's comments
+Route::get("/tasks/{task}", function (Task $task) {
+    $comments = $task->comments()->get();
+
+    return new PaginatedCollectionResponse(
+        data: CommentResource::collection($comments),
+    );
+})
+    ->whereUlid("task")
+    ->name("task.comments");
 
 // Create a new comment
 Route::post("/", StoreController::class)->name("store");
