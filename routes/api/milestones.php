@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Milestones\UpdateController;
 use App\Http\Api\Controllers\Milestones\StoreController;
 use App\Http\Api\Resources\MilestoneResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
@@ -32,3 +33,8 @@ Route::get("/projects/{project}", function (Project $project) {
 
 // Create a new milestone
 Route::post("/", StoreController::class)->name("store");
+
+// Edit a milestone
+Route::put("/{milestone}", UpdateController::class)
+    ->whereUlid("milestone")
+    ->name("update");
