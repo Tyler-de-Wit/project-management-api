@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Milestones\ShowController;
 use App\Http\Api\Controllers\Milestones\UpdateController;
 use App\Http\Api\Controllers\Milestones\StoreController;
 use App\Http\Api\Resources\MilestoneResource;
@@ -38,3 +39,8 @@ Route::post("/", StoreController::class)->name("store");
 Route::put("/{milestone}", UpdateController::class)
     ->whereUlid("milestone")
     ->name("update");
+
+// Get a single milestone
+Route::get("/{milestone}", ShowController::class)
+    ->whereUlid("milestone")
+    ->name("show");
