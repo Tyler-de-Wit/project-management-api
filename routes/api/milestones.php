@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Milestones\DeleteController;
 use App\Http\Api\Controllers\Milestones\ShowController;
 use App\Http\Api\Controllers\Milestones\UpdateController;
 use App\Http\Api\Controllers\Milestones\StoreController;
@@ -44,3 +45,8 @@ Route::put("/{milestone}", UpdateController::class)
 Route::get("/{milestone}", ShowController::class)
     ->whereUlid("milestone")
     ->name("show");
+
+// Delete a milestone
+Route::delete("/{milestone}", DeleteController::class)
+    ->whereUlid("milestone")
+    ->name("delete");
