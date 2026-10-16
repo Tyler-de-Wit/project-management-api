@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Comments\DeleteController;
 use App\Http\Api\Controllers\Comments\ShowController;
 use App\Http\Api\Controllers\Comments\UpdateController;
 use App\Http\Api\Controllers\Comments\StoreController;
@@ -56,3 +57,8 @@ Route::put("/{comment}", UpdateController::class)
 Route::get("/{comment}", ShowController::class)
     ->whereUlid("comment")
     ->name("show");
+
+// Delete a comment
+Route::delete("/{comment}", DeleteController::class)
+    ->whereUlid("comment")
+    ->name("delete");
