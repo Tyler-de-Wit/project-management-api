@@ -6,6 +6,7 @@ use App\Http\Api\Controllers\Comments\StoreController;
 use App\Http\Api\Resources\CommentResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Comment;
+use App\Models\Project;
 use App\Support\Pagination;
 use Illuminate\Support\Facades\Route;
 
@@ -17,6 +18,17 @@ Route::get("/", function () {
         data: CommentResource::collection($comments),
     );
 })->name("index");
+
+// Get all of a project's comments
+Route::get("/projects/{project}", function (Project $project) {
+    $comments = $project->comments()->get();
+
+    return new PaginatedCollectionResponse(
+        data: CommentResource::collection($comments),
+    );
+})
+    ->whereUlid("project")
+    ->name("project.comments");
 
 // Create a new comment
 Route::post("/", StoreController::class)->name("store");
