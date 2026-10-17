@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Tags\SyncController;
 use App\Http\Api\Controllers\Tasks\DeleteController;
 use App\Http\Api\Controllers\Tasks\ShowController;
 use App\Http\Api\Controllers\Tasks\StoreController;
@@ -48,3 +49,8 @@ Route::get("/projects/{project}", function (Project $project) {
 })
     ->whereUlid("project")
     ->name("projectTasks");
+
+// Sync a task's tags
+Route::put("/{task}/tags", SyncController::class)
+    ->whereUlid("task")
+    ->name("tasks.sync");
