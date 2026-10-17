@@ -16,7 +16,9 @@ use Illuminate\Support\Facades\Route;
 
 // Get all tasks
 Route::get("/", function () {
-    $tasks = Pagination::simple(Task::query()->with(["user", "project", "tags"]));
+    $tasks = Pagination::simple(
+        Task::query()->with(["user", "project", "tags"]),
+    );
 
     return new PaginatedCollectionResponse(
         data: TaskResource::collection($tasks),
@@ -41,7 +43,12 @@ Route::delete("/{task}", DeleteController::class)
 
 // Get all of a project's tasks
 Route::get("/projects/{project}", function (Project $project) {
-    $tasks = $project->tasks()->get();
+    $query = $project
+        ->tasks()
+        ->with(["user", "project", "tags"])
+        ->getQuery();
+
+    $tasks = Pagination::simple($query);
 
     return new PaginatedCollectionResponse(
         data: TaskResource::collection($tasks),
