@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Api\Controllers\Tags\StoreController;
 use App\Http\Api\Resources\TagResource;
 use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Tag;
@@ -16,3 +17,6 @@ Route::get("/", function () {
         data: TagResource::collection($tags),
     );
 })->name("index");
+
+// Create a new tag
+Route::post("/", StoreController::class)->name("store");
