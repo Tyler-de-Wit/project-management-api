@@ -25,7 +25,12 @@ Route::get("/", function () {
 
 // Get all of a project's comments
 Route::get("/projects/{project}", function (Project $project) {
-    $comments = $project->comments()->get();
+    $query = $project
+        ->comments()
+        ->with(["user"])
+        ->getQuery();
+
+    $comments = Pagination::simple($query);
 
     return new PaginatedCollectionResponse(
         data: CommentResource::collection($comments),
