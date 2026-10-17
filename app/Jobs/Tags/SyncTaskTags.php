@@ -20,7 +20,7 @@ final class SyncTaskTags implements ShouldQueue
 
     public function handle(): Task
     {
-        $this->task->update($this->payload->toArray());
+        $this->task->tags()->sync($this->payload->tagIds);
 
         return $this->task->refresh();
     }

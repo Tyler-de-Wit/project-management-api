@@ -22,7 +22,7 @@ final readonly class SyncController
         Task $task,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn() => $this->bus->dispatchSync(
                 new SyncTaskTags(task: $task, payload: $request->payload($task)),
             ),
             name: "sync-tags",
