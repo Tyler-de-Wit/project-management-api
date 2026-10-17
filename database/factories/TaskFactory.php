@@ -2,9 +2,10 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use App\Models\Project;
+use App\Models\Tag;
 use App\Models\Task;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -26,6 +27,22 @@ final class TaskFactory extends Factory
             return $collection->aggregate([['$sample' => ["size" => 1]]]);
         })->first();
 
+        // Array of tags id's that is going to be assigned to each task
+        $tagIds = [];
+
+        // Generate a random amount of tags (between 0 and 3) to be assigned to a task
+        $tagsAmount = mt_rand(0, 3);
+
+        for ($i = 0; $i < $tagsAmount; $i++) {
+            // Get a random tag to assign to the task
+            $randomTag = Tag::raw(function ($collection) {
+                return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            })->first();
+
+            // Append the random tag's id onto the array
+            $tagIds[] = $randomTag->id;
+        }
+
         return [
             "project_id" => $randomProject->id,
             "assigned_to" => $randomUser->id,
@@ -35,7 +52,7 @@ final class TaskFactory extends Factory
             "due_date" => fake()
                 ->optional()
                 ->dateTimeBetween("now", "+3 months"),
-            "tag_ids" => [],
+            "tag_ids" => $tagIds,
         ];
     }
 
