@@ -32,10 +32,7 @@ final class UserResource extends JsonResource
                 "address" => $this->email,
                 "verified" => is_null($this->email_verified_at) ? false : true,
             ],
-            "created" => [
-                "human" => $this->created_at?->diffForHumans(),
-                "string" => $this->created_at?->toIso8601String(),
-            ],
+            "created" => new CreatedResource($this),
         ];
     }
 }

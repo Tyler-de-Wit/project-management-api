@@ -24,10 +24,7 @@ final class TaskResource extends JsonResource
             "description" => $this->description,
             "status" => $this->status,
             "due_date" => $this->due_date?->format("d-m-Y"),
-            "created" => [
-                "human" => $this->created_at?->diffForHumans(),
-                "string" => $this->created_at?->toIso8601String(),
-            ],
+            "created" => new CreatedResource($this),
             "project" => new ProjectResource($this->whenLoaded("project")),
             "assigned_to" => new UserResource($this->whenLoaded("user")),
             "tag_ids" => $this->tag_ids ?? [],

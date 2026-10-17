@@ -32,10 +32,7 @@ final class CommentResource extends JsonResource
                 "id" => $this->commentable_id,
                 "type" => $this->commentable_type,
             ],
-            "created" => [
-                "human" => $this->created_at?->diffForHumans(),
-                "string" => $this->created_at?->toIso8601String(),
-            ],
+            "created" => new CreatedResource($this),
             "user" => new UserResource($this->whenLoaded("user")),
         ];
     }

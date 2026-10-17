@@ -29,10 +29,7 @@ final class ProjectResource extends JsonResource
             "id" => $this->id,
             "name" => $this->name,
             "description" => $this->description,
-            "created" => [
-                "human" => $this->created_at?->diffForHumans(),
-                "string" => $this->created_at?->toIso8601String(),
-            ],
+            "created" => new CreatedResource($this),
         ];
     }
 }
