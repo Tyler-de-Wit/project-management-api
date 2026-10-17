@@ -33,6 +33,9 @@ final class DeleteTask implements ShouldQueue
             "task_id" => null,
         ]);
 
+        // Remove all comments that belonged to the task from the comments table
+        $this->task->comments()->delete();
+
         // Delete task from tasks table
         $this->task->delete();
     }
