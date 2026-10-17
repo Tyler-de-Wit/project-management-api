@@ -21,6 +21,9 @@ final class DeleteProject implements ShouldQueue
             "project_id" => null,
         ]);
 
+        // Remove all comments that belonged to the project from the comments table
+        $this->project->comments()->delete();
+
         // Delete project from projects table
         $this->project->delete();
     }
