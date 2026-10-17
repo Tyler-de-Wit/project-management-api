@@ -41,7 +41,12 @@ Route::get("/projects/{project}", function (Project $project) {
 
 // Get all of a task's comments
 Route::get("/tasks/{task}", function (Task $task) {
-    $comments = $task->comments()->get();
+    $query = $task
+        ->comments()
+        ->with(["user"])
+        ->getQuery();
+
+    $comments = Pagination::simple($query);
 
     return new PaginatedCollectionResponse(
         data: CommentResource::collection($comments),
