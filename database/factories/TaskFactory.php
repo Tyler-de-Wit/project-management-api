@@ -27,22 +27,6 @@ final class TaskFactory extends Factory
             return $collection->aggregate([['$sample' => ["size" => 1]]]);
         })->first();
 
-        // Array of tags id's that is going to be assigned to each task
-        $tagIds = [];
-
-        // Generate a random amount of tags (between 0 and 3) to be assigned to a task
-        $tagsAmount = mt_rand(0, 3);
-
-        for ($i = 0; $i < $tagsAmount; $i++) {
-            // Get a random tag to assign to the task
-            $randomTag = Tag::raw(function ($collection) {
-                return $collection->aggregate([['$sample' => ["size" => 1]]]);
-            })->first();
-
-            // Append the random tag's id onto the array
-            $tagIds[] = $randomTag->id;
-        }
-
         return [
             "project_id" => $randomProject->id,
             "assigned_to" => $randomUser->id,
@@ -52,8 +36,23 @@ final class TaskFactory extends Factory
             "due_date" => fake()
                 ->optional()
                 ->dateTimeBetween("now", "+3 months"),
-            "tag_ids" => $tagIds,
         ];
+    }
+
+    // Add in tag id's afterwards
+    public function configure(): static
+    {
+        return $this->afterCreating(function (Task $task) {
+            $tagIds = Tag::all()
+                ->shuffle()
+                ->take(mt_rand(0, 3))
+                ->pluck("id")
+                ->all();
+
+            if ($tagIds !== []) {
+                $task->tags()->sync($tagIds);
+            }
+        });
     }
 
     public function done(): static
