@@ -22,6 +22,7 @@ class DatabaseSeeder extends Seeder
             ChecklistItemSeeder::class,
             MilestoneSeeder::class,
             CommentSeeder::class,
+            TagSeeder::class,
         ]);
     }
 }
