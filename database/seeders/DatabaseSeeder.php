@@ -18,11 +18,11 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             ProjectSeeder::class,
+            TagSeeder::class,
             TaskSeeder::class,
             ChecklistItemSeeder::class,
             MilestoneSeeder::class,
             CommentSeeder::class,
-            TagSeeder::class,
         ]);
     }
 }
