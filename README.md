@@ -1,221 +1,195 @@
-# Task API Scaffold
+# Project Management API
 
-Laravel 13 API scaffold for client-facing integrations.
+## 1. Purpose
 
-The project is intended to demonstrate a structure suitable for:
+This application is a Laravel-based API which provides users with a place to manage their projects, tasks, checklist items, comments, milestones and tags.
 
-- API clients and internal frontends
-- third-party integrations
-- LLM and agent tooling
-- MCP-style server consumers
-- DTO and multitenancy expansion
+## 2. Prerequisites
 
-The app is currently single-tenant at runtime. Multitenancy-related structure is intentionally left as scaffolding for future implementation.
+Software required for the application to run:
 
-## Current Shape
+- PHP (8.4).
+- Composer.
+- npm.
+- MongoDB.
+- Git.
 
-- Versioned API routes under `routes/api.php`
-- Auth endpoint using Sanctum personal access tokens
-- Request validation classes under `app/Http/Api/Requests`
-- API controllers under `app/Http/Api/Controllers`
-- Resource serialization under `app/Http/Api/Resources`
-- Response wrapper classes scaffolded under `app/Http/Api/Responses`
+Check the installed versions:
 
-Current API routes:
-
-- `POST /api/v1/auth/login`
-- `GET /api/v1/users`
-- `GET /api/v1/tasks`
-- `POST /api/v1/tasks`
-- `GET /api/v1/tasks/{task}`
-- `PUT /api/v1/tasks/{task}`
-- `DELETE /api/v1/tasks/{task}`
-- `GET /api/v1/attachments`
-- `POST /api/v1/attachments`
-- `GET /api/v1/attachments/{attachment}`
-- `PUT /api/v1/attachments/{attachment}`
-- `DELETE /api/v1/attachments/{attachment}`
-- `POST /api/webhooks/task-created`
-
-All `/api/v1/users`, `/api/v1/tasks`, and `/api/v1/attachments` routes require a Sanctum bearer token. The login endpoint and task-created webhook do not.
-
-## Authentication
-
-Authentication uses Laravel Sanctum token creation via:
-
-- `POST /api/v1/auth/login`
-
-Request body:
-
-```json
-{
-  "email": "client@example.com",
-  "password": "password"
-}
+```bash
+php --version
+composer --version
+npm --version
 ```
 
-Optional header:
+## 3. Installation and Setup
 
-```text
-X-Integration-Name: Johns-Modem
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/NM-TAFE/dip-saas-bed-at2-Tyler-de-Wit-20083171.git
+cd dip-saas-bed-at2-Tyler-de-Wit-20083171
 ```
 
-Successful login returns a bearer token.
+### Step 2: Create the database
 
-The login endpoint is rate-limited by email and client IP.
+Create the database `myjamjar` using your database management tool or command line.
 
-## Seeded Client
+### Step 3: Run setup command
 
-The default database seeder creates a test client account:
+```bash
+composer run setup
+```
 
-- Email: `client@example.com`
-- Password: `password`
-
-Defined in `database/seeders/DatabaseSeeder.php`.
-
-## Getting Started
-
-### Requirements
-
-- PHP 8.3+
-- Composer
-- Node.js and npm
-- MongoDB with the PHP MongoDB extension
-
-### Initial setup
+This command runs
 
 ```bash
 composer install
 cp .env.example .env
 php artisan key:generate
-php artisan migrate
+php artisan migrate --force
+npm install
+npm run build
+```
+
+### Step 4: Seed the database
+
+```bash
 php artisan db:seed
 ```
 
-The example environment uses a local MongoDB instance at `mongodb://127.0.0.1:27017/` and database name `myjamjar`. Change `DB_URI` and `DB_DATABASE` in `.env` when using another MongoDB instance.
+## 4. Major Functionality
 
-Or use the Composer helper:
+The application provides the following functionality.
 
-```bash
-composer setup
-```
+### Authentication
 
-## Useful Commands
+- Authenticate users.
+- All routes are only accessible by an authenticated user.
 
-### Development
+### Project Management
 
-Start the full local dev stack:
+- Create new projects.
+- View existing projects.
+- Update existing project records.
+- Delete project records.
+- Associate projects with their relevant milestones, comments and tasks.
 
-```bash
-composer dev
-```
+### Task Management
 
-Start only the Laravel server:
+- Create new tasks.
+- View existing tasks.
+- Update existing task records.
+- Delete task records.
+- Associate tasks with their relevant projects, users, tags, comments and checklist items.
+
+### Milestone Management
+
+- Create new milestones.
+- View existing milestones.
+- Update existing milestone records.
+- Delete milestone records.
+- Associate milestones with their relevant projects.
+
+### Checklist Item Management
+
+- Create new checklist items.
+- View existing checklist items.
+- Update existing checklist item records.
+- Delete checklist item records.
+- Associate checklist items with their relevant tasks.
+
+### Comment Management
+
+- Create new comments.
+- View existing comments.
+- Update existing comment records.
+- Delete comment records.
+- Associate comments with their relevant projects, tasks and users.
+
+### Tag Management
+
+- Create new tags.
+- View existing tags.
+- Update existing tag records.
+- Delete tag records.
+- Sync a tasks tags.
+- Associate tags with their relevant tasks.
+
+### Data Validation and Database Operations
+
+- Validate incoming requests.
+- Use Eloquent models and relationships to retrieve and update records.
+- Apply database migrations and seeders to maintain a consistent database structure.
+
+## 5. Running the Application
+
+Start the Laravel development server:
 
 ```bash
 php artisan serve
 ```
 
-Tail Laravel logs:
+In another terminal run the Laravel queue:
 
 ```bash
-php artisan pail
+php artisan queue:work
 ```
 
-### Database
+Send all requests through the base URL of:
 
-Run migrations:
+http://127.0.0.1:8000/api/v1/
+
+## 6. Running Tests
+
+Run the complete test suite:
 
 ```bash
-php artisan migrate
+php artisan test
 ```
 
-Refresh and reseed:
+### Running Individual Tests
 
-```bash
-php artisan migrate:fresh --seed
-```
-
-Run seeders only:
-
-```bash
-php artisan db:seed
-```
-
-### Testing
-
-Run the full test suite:
-
-```bash
-composer test
-```
-
-Run a focused auth test:
+To run a specific test file:
 
 ```bash
 php artisan test tests/Feature/Auth/LoginTest.php
 ```
-### Code Style
 
-Check code style without modifying files:
+## 7. Troubleshooting
 
-```bash
-./vendor/bin/pint --test
-```
+### Database Connection Errors
 
-Apply Pint fixes locally:
+- Confirm that the database server is running.
+- Verify the database name, username, password and URI in `.env`.
+- Ensure the database exists and the configured user has the necessary permissions.
 
-```bash
-./vendor/bin/pint
-```
+### Missing Application Key
 
-### Introspection
-
-List API routes:
+Run:
 
 ```bash
-php artisan route:list --path=api/v1
+php artisan key:generate
 ```
 
-Open an interactive shell:
+### Missing Dependencies
+
+Run:
 
 ```bash
-php artisan tinker
+composer install
 ```
 
-## Example Login Request
+### Missing Database Tables Or Data
+
+Run:
 
 ```bash
-curl -X POST http://127.0.0.1:8000/api/v1/auth/login \
-  -H "Content-Type: application/json" \
-  -H "X-Integration-Name: local-client" \
-  -d '{
-    "email": "client@example.com",
-    "password": "password"
-  }'
+php artisan migrate:refresh --seed
 ```
 
-## Design Intent
+### Tests Are Failing
 
-This codebase is meant to show a clean starting structure for an API-first Laravel app rather than a finished production platform.
-
-Intentional design choices:
-
-- versioned routes from day one
-- separated API controllers and requests
-- token-based auth for machine clients
-- built for DTOs and action classes as the application grows
-- room for future multitenant scoping
-
-Not implemented yet:
-
-- Multitenancy
-- Resource policies
-- Tenant-aware data scoping
-- formal API schema or SDK generation
-
-## Notes
-
-- User IDs use ULIDs.
-- Sanctum personal access tokens are configured to work with ULID-backed users.
-- Database-backed tests require a reachable MongoDB instance because the domain models explicitly use the `mongodb` connection. The current `phpunit.xml` SQLite setting does not override those model connections.
+- Review the failing test name and error message.
+- Check that required migrations and seeders have been executed where appropriate.
+- Run the affected test individually to isolate the problem.
