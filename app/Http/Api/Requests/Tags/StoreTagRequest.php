@@ -26,7 +26,7 @@ final class StoreTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["required", "unique", "string"],
+            "name" => ["required", "unique:tags", "string"],
             "color" => ["required", "string"],
         ];
     }

@@ -27,7 +27,7 @@ final class UpdateTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["sometimes", "required", "unique", "string"],
+            "name" => ["sometimes", "required", "unique:tags", "string"],
             "color" => ["sometimes", "required", "string"],
         ];
     }
