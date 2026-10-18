@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::connection('mongodb')->create('tags', function (Blueprint $table) {
-            $table->index('name');
+            $table->unique('name');
             $table->index('color');
         });
     }
