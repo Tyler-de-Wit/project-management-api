@@ -15,11 +15,14 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
-        User::factory()->create([
-            "name" => "Test Client",
-            "email" => self::CLIENT_EMAIL,
-            "password" => self::CLIENT_PASSWORD,
-        ]);
+        User::updateOrCreate(
+            ["email" => self::CLIENT_EMAIL],
+            [
+                "name" => "Test Client",
+                "email" => self::CLIENT_EMAIL,
+                "password" => self::CLIENT_PASSWORD,
+            ],
+        );
 
         User::factory()->count(4)->create();
     }
