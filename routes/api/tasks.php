@@ -12,13 +12,20 @@ use App\Http\Api\Responses\PaginatedCollectionResponse;
 use App\Models\Project;
 use App\Models\Task;
 use App\Support\Pagination;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Get all tasks
-Route::get("/", function () {
-    $tasks = Pagination::simple(
-        Task::query()->with(["user", "project", "tags"]),
-    );
+Route::get("/", function (Request $request) {
+    $query = Task::query()->with(["user", "project", "tags"]);
+
+    // If status is provided in the query string
+    // filter the query based on the task's status
+    if ($request->filled("status")) {
+        $query->where("status", $request->string("status")->toString());
+    }
+
+    $tasks = Pagination::simple($query);
 
     return new PaginatedCollectionResponse(
         data: TaskResource::collection($tasks),
