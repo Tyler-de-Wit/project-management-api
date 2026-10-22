@@ -11,7 +11,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Bus;
 
 beforeEach(function (): void {
-    // Arrange a user, project and a milestone for the tests to use
+    // Arrange a user, task and a checklist item for the tests to use
     $this->user = User::factory()->create();
     $this->task = Task::factory()->create();
     $this->checklistItem = ChecklistItem::factory()->create([

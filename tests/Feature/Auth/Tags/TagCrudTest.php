@@ -39,7 +39,7 @@ it("retrieves an existing tag", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson("/api/v1/tags/" . $this->tag->getKey())->assertOk();
 
-    // Assert that the project exists in the database
+    // Assert that the tag exists in the database
     expect(Tag::query()->whereKey($this->tag->getKey())->exists())->toBeTrue();
 });
 
