@@ -11,17 +11,31 @@ use Illuminate\Http\Resources\Json\JsonResource;
 /** @property Attachment $resource */
 final class AttachmentResource extends JsonResource
 {
+    /**
+     * Remove the "data" wrapper from the response.
+     *
+     * @var string|null
+     */
+    public static $wrap = null;
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->resource->id,
-            'file_path' => $this->resource->file_path,
-            'uploaded_by' => $this->whenLoaded(
-                'uploadedBy',
-                fn () => $this->uploadedBy === null ? null : [
-                    'id' => $this->uploadedBy->id,
-                    'name' => $this->uploadedBy->name,
-                ]
+            "id" => $this->resource->id,
+            "file_path" => $this->resource->file_path,
+            "uploaded_by" => $this->whenLoaded(
+                "uploadedBy",
+                fn() => $this->uploadedBy === null
+                    ? null
+                    : [
+                        "id" => $this->uploadedBy->id,
+                        "name" => $this->uploadedBy->name,
+                    ],
             ),
         ];
     }
