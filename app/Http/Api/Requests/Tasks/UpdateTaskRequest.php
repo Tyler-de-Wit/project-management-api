@@ -28,7 +28,7 @@ final class UpdateTaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            // 'project_id' => ['sometimes', 'required', 'string', 'exists:projects,id'],
+            'project_id' => ['sometimes', 'required', 'string', 'exists:projects,id'],
             'assigned_to' => ['sometimes', 'nullable', 'string', 'exists:users,_id'],
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
