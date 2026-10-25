@@ -12,6 +12,13 @@ use Illuminate\Http\Resources\Json\JsonResource;
 final class TaskResource extends JsonResource
 {
     /**
+     * Remove the "data" wrapper from the response.
+     *
+     * @var string|null
+     */
+    public static $wrap = null;
+
+    /**
      * Transform the resource into an array.
      *
      * @return array<string, mixed>
