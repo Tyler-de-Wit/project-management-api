@@ -23,6 +23,6 @@ Route::get('/', function () {
 })->name('index');
 
 Route::post('/', StoreController::class)->name('store');
-Route::put('/{attachment}', UpdateController::class)->whereUlid('attachment')->name('update');
+Route::patch('/{attachment}', UpdateController::class)->whereUlid('attachment')->name('update');
 Route::get('/{attachment}', ShowController::class)->whereUlid('attachment')->name('show');
 Route::delete('/{attachment}', DeleteController::class)->whereUlid('attachment')->name('delete');
