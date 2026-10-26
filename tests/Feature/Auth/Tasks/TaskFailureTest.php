@@ -83,3 +83,15 @@ it("fails to retrieve an existing task that doesn't exist", function (): void {
     $this->putJson("/api/v1/tasks/" . 0)->assertNotFound();
     $this->deleteJson("/api/v1/tasks/" . 0)->assertNotFound();
 });
+
+it("requires a Sanctum-authenticated user to view a task", function (): void {
+    // Send request without authorisation header to mimic an unauthenticated user
+    $this->withHeaders([
+        "Authorization" => "",
+    ]);
+
+    // Act and Assert that the HTTP response was 401
+    $this->getJson(
+        "/api/v1/tasks/" . $this->task->getKey(),
+    )->assertUnauthorized();
+});
