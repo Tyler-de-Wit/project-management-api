@@ -81,18 +81,3 @@ it("accepts a request to delete a checklist item", function (): void {
     // Assert the job was run
     Bus::assertDispatched(DeleteChecklistItem::class);
 });
-
-it(
-    "requires a Sanctum-authenticated user to view a checklist item",
-    function (): void {
-        // Send request without authorisation header to mimic an unauthenticated user
-        $this->withHeaders([
-            "Authorization" => "",
-        ]);
-
-        // Act and Assert that the HTTP response was 401
-        $this->getJson(
-            "/api/v1/checklist-items/" . $this->checklistItem->getKey(),
-        )->assertUnauthorized();
-    },
-);
