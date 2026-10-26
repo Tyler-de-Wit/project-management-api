@@ -27,7 +27,7 @@ final class UpdateAttachmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'file_path' => ['sometimes', 'required', 'string'],
+            'path' => ['sometimes', 'required', 'string'],
             'attachmentable_id' => ['sometimes', 'required', 'ulid', 'exists:tasks,_id'],
             'attachmentable_type' => ['sometimes', 'required', 'string', 'in:task'],
             'uploaded_by' => ['sometimes', 'required', 'ulid', 'exists:users,_id'],
@@ -43,7 +43,7 @@ final class UpdateAttachmentRequest extends FormRequest
         $data = $this->validated();
 
         return new NewAttachment(
-            filePath: (string) ($data['file_path'] ?? $attachment->path),
+            filePath: (string) ($data['path'] ?? $attachment->path),
             attachmentableId: (string) ($data['attachmentable_id'] ?? $attachment->attachmentable_id),
             attachmentableType: (string) ($data['attachmentable_type'] ?? $attachment->attachmentable_type),
             uploadedBy: (string) ($data['uploaded_by'] ?? $attachment->uploaded_by),

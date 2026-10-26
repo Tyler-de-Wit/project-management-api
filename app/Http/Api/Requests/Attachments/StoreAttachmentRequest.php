@@ -20,7 +20,7 @@ final class StoreAttachmentRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'file_path' => ['required', 'string'],
+            'path' => ['required', 'string'],
             'attachmentable_id' => ['required', 'ulid', 'exists:tasks,_id'],
             'attachmentable_type' => ['required', 'string', 'in:task'],
             'uploaded_by' => ['required', 'ulid', 'exists:users,_id'],
@@ -36,7 +36,7 @@ final class StoreAttachmentRequest extends FormRequest
         $data = $this->validated();
 
         return new NewAttachment(
-            filePath: (string) $data['file_path'],
+            filePath: (string) $data['path'],
             attachmentableId: (string) $data['attachmentable_id'],
             attachmentableType: (string) $data['attachmentable_type'],
             uploadedBy: (string) $data['uploaded_by'],
