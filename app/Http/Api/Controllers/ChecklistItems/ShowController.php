@@ -11,6 +11,8 @@ final readonly class ShowController
 {
     public function __invoke(ChecklistItem $checklistItem): ChecklistItemResource
     {
+        $checklistItem->load(["task"]);
+
         return new ChecklistItemResource($checklistItem);
     }
 }
