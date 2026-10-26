@@ -56,3 +56,15 @@ it("fails to retrieve an existing tag that doesn't exist", function (): void {
     $this->putJson("/api/v1/tags/" . 0)->assertNotFound();
     $this->deleteJson("/api/v1/tags/" . 0)->assertNotFound();
 });
+
+it("requires a Sanctum-authenticated user to view a tag", function (): void {
+    // Send request without authorisation header to mimic an unauthenticated user
+    $this->withHeaders([
+        "Authorization" => "",
+    ]);
+
+    // Act and Assert that the HTTP response was 401
+    $this->getJson(
+        "/api/v1/tags/" . $this->tag->getKey(),
+    )->assertUnauthorized();
+});
