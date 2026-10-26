@@ -14,7 +14,7 @@ beforeEach(function (): void {
     $this->user = User::factory()->create();
     $this->task = Task::factory()->create();
     $this->attachment = Attachment::factory()->create([
-        "file_path" => "/attachments/task-spec.pdf",
+        "path" => "/attachments/task-spec.pdf",
         "attachmentable_id" => $this->task->id,
         "attachmentable_type" => "task",
         "uploaded_by" => $this->user->id,
@@ -49,7 +49,7 @@ it(
 
         // Act and Assert that the HTTP response was 422
         $this->patchJson("/api/v1/attachments/" . $this->attachment->getKey(), [
-            "file_path" => 1,
+            "path" => 1,
             "attachmentable_id" => 2,
             "attachmentable_type" => 3,
             "uploaded_by" => 4,

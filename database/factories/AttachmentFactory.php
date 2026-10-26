@@ -43,7 +43,7 @@ final class AttachmentFactory extends Factory
         $randomFileName = fake()->word() . "." . $randomFileExtension;
 
         return [
-            "file_path" => "/attachments" . "/" . $randomFileName,
+            "path" => "/attachments" . "/" . $randomFileName,
             "attachmentable_id" => $randomTask->id,
             "attachmentable_type" => "task",
             "uploaded_by" => $randomUser->id,
