@@ -57,7 +57,7 @@ class TagSeeder extends Seeder
 
         // Create all the seedTags in the database
         foreach ($seedTags as $newTag) {
-            Tag::UpdateOrCreate(["name" => $newTag["name"]], [$newTag]);
+            Tag::UpdateOrCreate(["name" => $newTag["name"]], $newTag);
         }
 
         Tag::factory()->count(4)->create();
