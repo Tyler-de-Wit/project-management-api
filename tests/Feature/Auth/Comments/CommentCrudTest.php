@@ -79,18 +79,3 @@ it("accepts a request to delete a comment", function (): void {
     // Assert the job was run
     Bus::assertDispatched(DeleteComment::class);
 });
-
-it(
-    "requires a Sanctum-authenticated user to view a comment",
-    function (): void {
-        // Send request without authorisation header to mimic an unauthenticated user
-        $this->withHeaders([
-            "Authorization" => "",
-        ]);
-
-        // Act and Assert that the HTTP response was 401
-        $this->getJson(
-            "/api/v1/comments/" . $this->comment->getKey(),
-        )->assertUnauthorized();
-    },
-);

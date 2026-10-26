@@ -67,3 +67,18 @@ it(
         $this->deleteJson("/api/v1/comments/" . 0)->assertNotFound();
     },
 );
+
+it(
+    "requires a Sanctum-authenticated user to view a comment",
+    function (): void {
+        // Send request without authorisation header to mimic an unauthenticated user
+        $this->withHeaders([
+            "Authorization" => "",
+        ]);
+
+        // Act and Assert that the HTTP response was 401
+        $this->getJson(
+            "/api/v1/comments/" . $this->comment->getKey(),
+        )->assertUnauthorized();
+    },
+);
