@@ -48,7 +48,7 @@ it(
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->putJson("/api/v1/attachments/" . $this->attachment->getKey(), [
+        $this->patchJson("/api/v1/attachments/" . $this->attachment->getKey(), [
             "file_path" => 1,
             "attachmentable_id" => 2,
             "attachmentable_type" => 3,

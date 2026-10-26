@@ -65,7 +65,7 @@ it("accepts a request to update a attachment", function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
-    $this->putJson("/api/v1/attachments/" . $this->attachment->getKey(), [
+    $this->patchJson("/api/v1/attachments/" . $this->attachment->getKey(), [
         "file_path" => "/attachments/updated-task-spec.pdf",
         "attachmentable_id" => $this->task->id,
         "attachmentable_type" => "task",
