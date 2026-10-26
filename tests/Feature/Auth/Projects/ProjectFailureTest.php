@@ -59,3 +59,18 @@ it(
         $this->deleteJson("/api/v1/projects/" . 0)->assertNotFound();
     },
 );
+
+it(
+    "requires a Sanctum-authenticated user to view a project",
+    function (): void {
+        // Send request without authorisation header to mimic an unauthenticated user
+        $this->withHeaders([
+            "Authorization" => "",
+        ]);
+
+        // Act and Assert that the HTTP response was 401
+        $this->getJson(
+            "/api/v1/projects/" . $this->project->getKey(),
+        )->assertUnauthorized();
+    },
+);
