@@ -7,6 +7,7 @@ namespace App\Models;
 use App\Models\Concerns\HasMongoUlidKey;
 use Carbon\CarbonInterface;
 use Database\Factories\AttachmentFactory;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -38,33 +39,33 @@ final class Attachment extends Model
     use HasMongoUlidKey;
     use SoftDeletes;
 
-    protected $connection = 'mongodb';
+    protected $connection = "mongodb";
 
-    protected $table = 'attachments';
+    protected $table = "attachments";
 
     /** @var list<string> */
     protected $fillable = [
-        'attachmentable_id',
-        'attachmentable_type',
-        'uploaded_by',
-        'disk',
-        'path',
-        'original_name',
-        'mime_type',
-        'size',
+        "attachmentable_id",
+        "attachmentable_type",
+        "uploaded_by",
+        "disk",
+        "path",
+        "original_name",
+        "mime_type",
+        "size",
     ];
 
     /** @var list<string> */
-    protected $hidden = ['_id'];
+    protected $hidden = ["_id"];
 
     /** @var list<string> */
-    protected $appends = ['id', 'file_path'];
+    protected $appends = ["id", "file_path"];
 
     /** @return array<string, string> */
     protected function casts(): array
     {
         return [
-            'size' => 'integer',
+            "size" => "integer",
         ];
     }
 
@@ -75,12 +76,17 @@ final class Attachment extends Model
 
     public function uploadedBy(): BelongsTo
     {
-        return $this->belongsTo(User::class, 'uploaded_by', '_id');
+        return $this->belongsTo(User::class, "uploaded_by", "_id");
     }
 
     // Storage accessor
     public function getFilePathAttribute(): string
     {
-        return (string) ($this->attributes['path'] ?? '');
+        return (string) ($this->attributes["path"] ?? "");
+    }
+
+    protected function filePath(): Attribute
+    {
+        return Attribute::make(get: fn() => "{$this->getFilePathAttribute()}");
     }
 }
