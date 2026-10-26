@@ -73,3 +73,18 @@ it(
         $this->deleteJson("/api/v1/attachments/" . 0)->assertNotFound();
     },
 );
+
+it(
+    "requires a Sanctum-authenticated user to view a attachment",
+    function (): void {
+        // Send request without authorisation header to mimic an unauthenticated user
+        $this->withHeaders([
+            "Authorization" => "",
+        ]);
+
+        // Act and Assert that the HTTP response was 401
+        $this->getJson(
+            "/api/v1/attachments/" . $this->attachment->getKey(),
+        )->assertUnauthorized();
+    },
+);

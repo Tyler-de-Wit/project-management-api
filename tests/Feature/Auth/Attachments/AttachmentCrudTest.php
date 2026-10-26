@@ -91,18 +91,3 @@ it("accepts a request to delete a attachment", function (): void {
     // Assert the job was run
     Bus::assertDispatched(DeleteAttachment::class);
 });
-
-it(
-    "requires a Sanctum-authenticated user to view a attachment",
-    function (): void {
-        // Send request without authorisation header to mimic an unauthenticated user
-        $this->withHeaders([
-            "Authorization" => "",
-        ]);
-
-        // Act and Assert that the HTTP response was 401
-        $this->getJson(
-            "/api/v1/attachments/" . $this->attachment->getKey(),
-        )->assertUnauthorized();
-    },
-);
