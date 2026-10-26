@@ -34,6 +34,7 @@ final class TaskResource extends JsonResource
             "created" => new CreatedResource($this),
             "project" => new ProjectResource($this->whenLoaded("project")),
             "assigned_to" => new UserResource($this->whenLoaded("user")),
+            "checklist_items" => ChecklistItemResource::collection($this->whenLoaded("checklistItems")),
             "tags" => TagResource::collection($this->whenLoaded("tags")),
         ];
     }
