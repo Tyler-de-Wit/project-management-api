@@ -2,7 +2,7 @@
 
 ## 1. Purpose
 
-This application is a Laravel-based API which provides users with a place to manage their projects, tasks, checklist items, comments, milestones and tags.
+This application is a Laravel-based API which provides users with a place to manage their projects, tasks, checklist items, comments, milestones, tags and attachments.
 
 ## 2. Prerequisites
 
@@ -10,7 +10,6 @@ Software required for the application to run:
 
 - PHP (8.4).
 - Composer.
-- npm.
 - MongoDB.
 - Git.
 
@@ -19,7 +18,6 @@ Check the installed versions:
 ```bash
 php --version
 composer --version
-npm --version
 ```
 
 ## 3. Installation and Setup
@@ -116,6 +114,14 @@ The application provides the following functionality.
 - Sync a tasks tags.
 - Associate tags with their relevant tasks.
 
+### Attachment Management
+
+- Create new attachments.
+- View existing attachments.
+- Update existing attachment records.
+- Delete attachment records.
+- Associate attachments with their relevant tasks.
+
 ### Data Validation and Database Operations
 
 - Validate incoming requests.
@@ -163,6 +169,7 @@ php artisan test tests/Feature/Auth/LoginTest.php
 - Confirm that the database server is running.
 - Verify the database name, username, password and URI in `.env`.
 - Ensure the database exists and the configured user has the necessary permissions.
+- If using MongoDB Cloud make sure your IP address is whitelisted
 
 ### Missing Application Key
 
