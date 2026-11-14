@@ -43,7 +43,7 @@ final class StoreMilestoneRequest extends FormRequest
             title: (string) $data["title"],
             description: (string) $data["description"],
             dueDate: $data["due_date"],
-            completedAt: $data["completed_at"],
+            completedAt: $data["completed_at"] ?? null,
         );
     }
 }
