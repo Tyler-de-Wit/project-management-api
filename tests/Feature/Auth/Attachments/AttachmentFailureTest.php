@@ -69,7 +69,7 @@ it(
     function (): void {
         // Act and Assert that the HTTP response was 404
         $this->getJson("/api/v1/attachments/" . 0)->assertNotFound();
-        $this->putJson("/api/v1/attachments/" . 0)->assertNotFound();
+        $this->patchJson("/api/v1/attachments/" . 0)->assertNotFound();
         $this->deleteJson("/api/v1/attachments/" . 0)->assertNotFound();
     },
 );
