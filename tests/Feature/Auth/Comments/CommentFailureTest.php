@@ -9,6 +9,7 @@ use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Support\Facades\Bus;
+use Illuminate\Support\Str;
 
 beforeEach(function (): void {
     // Arrange a user, task, project and a comment for the tests to use
@@ -25,6 +26,9 @@ beforeEach(function (): void {
     // Arrange a Personal Access Token for the user
     $token = $this->user->createToken("test-token")->plainTextToken;
     $this->withToken($token);
+
+    // Arrange a non existant ULID for the missing resource tests
+    $this->nonExistentUlid = (string) Str::ulid();
 });
 
 it(
@@ -62,9 +66,15 @@ it(
     "fails to retrieve an existing comment that doesn't exist",
     function (): void {
         // Act and Assert that the HTTP response was 404
-        $this->getJson("/api/v1/comments/" . 0)->assertNotFound();
-        $this->putJson("/api/v1/comments/" . 0)->assertNotFound();
-        $this->deleteJson("/api/v1/comments/" . 0)->assertNotFound();
+        $this->getJson(
+            "/api/v1/comments/" . $this->nonExistentUlid,
+        )->assertNotFound();
+        $this->putJson(
+            "/api/v1/comments/" . $this->nonExistentUlid,
+        )->assertNotFound();
+        $this->deleteJson(
+            "/api/v1/comments/" . $this->nonExistentUlid,
+        )->assertNotFound();
     },
 );
 
