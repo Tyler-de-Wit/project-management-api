@@ -43,6 +43,17 @@ it("accepts a request to create a comment", function (): void {
     Bus::assertDispatched(CreateNewComment::class);
 });
 
+it("retrieves a list of comments", function (): void {
+    // Arrange multiple comments for the test to use
+    Comment::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/comments")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing comment", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson("/api/v1/comments/" . $this->comment->getKey())->assertOk();

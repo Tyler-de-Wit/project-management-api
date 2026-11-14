@@ -35,6 +35,17 @@ it("accepts a request to create a tag", function (): void {
     Bus::assertDispatched(CreateNewTag::class);
 });
 
+it("retrieves a list of tags", function (): void {
+    // Arrange multiple tags for the test to use
+    Tag::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/tags")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing tag", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson("/api/v1/tags/" . $this->tag->getKey())->assertOk();

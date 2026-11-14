@@ -40,6 +40,17 @@ it("accepts a request to create a task", function (): void {
     Bus::assertDispatched(CreateNewTask::class);
 });
 
+it("retrieves a list of tasks", function (): void {
+    // Arrange multiple tasks for the test to use
+    Task::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/tasks")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing task", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson("/api/v1/tasks/" . $this->task->getKey())->assertOk();

@@ -43,6 +43,17 @@ it("accepts a request to create a milestone", function (): void {
     Bus::assertDispatched(CreateNewMilestone::class);
 });
 
+it("retrieves a list of milestones", function (): void {
+    // Arrange multiple milestones for the test to use
+    Milestone::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/milestones")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing milestone", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson(

@@ -39,6 +39,17 @@ it("accepts a request to create a checklist item", function (): void {
     Bus::assertDispatched(CreateNewChecklistItem::class);
 });
 
+it("retrieves a list of checklist items", function (): void {
+    // Arrange multiple checklist items for the test to use
+    ChecklistItem::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/checklist-items")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing checklist item", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson(

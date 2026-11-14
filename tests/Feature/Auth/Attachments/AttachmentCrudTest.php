@@ -49,6 +49,17 @@ it("accepts a request to create a attachment", function (): void {
     Bus::assertDispatched(CreateNewAttachment::class);
 });
 
+it("retrieves a list of attachments", function (): void {
+    // Arrange multiple attachments for the test to use
+    Attachment::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/attachments")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing attachment", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson(

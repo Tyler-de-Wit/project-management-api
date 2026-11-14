@@ -35,6 +35,17 @@ it("accepts a request to create a project", function (): void {
     Bus::assertDispatched(CreateNewProject::class);
 });
 
+it("retrieves a list of projects", function (): void {
+    // Arrange multiple projects for the test to use
+    Project::factory()->count(2)->create();
+
+    // Act and Assert that the HTTP response was 200
+    $response = $this->getJson("/api/v1/projects")->assertOk();
+
+    // Assert that the response has more than 1 resource
+    $this->assertGreaterThan(1, count($response->json()));
+});
+
 it("retrieves an existing project", function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson("/api/v1/projects/" . $this->project->getKey())->assertOk();
