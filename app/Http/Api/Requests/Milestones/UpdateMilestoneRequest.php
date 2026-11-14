@@ -45,11 +45,12 @@ final class UpdateMilestoneRequest extends FormRequest
         $data = $this->validated();
 
         return new NewMilestone(
-            projectId: $data["project_id"],
-            title: (string) $data["title"],
-            description: (string) $data["description"],
-            dueDate: $data["due_date"],
-            completedAt: $data["completed_at"],
+            projectId: $data["project_id"] ?? $milestone->project_id,
+            title: (string) $data["title"] ?? $milestone->title,
+            description: (string) $data["description"] ??
+                $milestone->description,
+            dueDate: $data["due_date"] ?? $milestone->due_date,
+            completedAt: $data["completed_at"] ?? $milestone->completed_at,
         );
     }
 }
