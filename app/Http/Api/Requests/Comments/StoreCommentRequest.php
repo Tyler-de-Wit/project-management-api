@@ -5,8 +5,8 @@ declare(strict_types=1);
 namespace App\Http\Api\Requests\Comments;
 
 use App\Http\Payloads\Comments\NewComment;
+use App\Support\PolymorphicRelations;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
@@ -28,23 +28,19 @@ final class StoreCommentRequest extends FormRequest
      */
     public function rules(): array
     {
-        // Models that a comment can belong to
-        $allowedAliases = ["task", "project"];
-
         // Get the type
         $alias = $this->input("commentable_type");
 
-        // Test if the type is a string and matches one of the allowed models
-        $modelClass =
-            is_string($alias) && in_array($alias, $allowedAliases, true)
-                ? Relation::getMorphedModel($alias)
-                : null;
+        // Test if the type is a string and set the model based on that type
+        $modelClass = is_string($alias)
+            ? PolymorphicRelations::classForCommentableAlias($alias)
+            : null;
 
         return [
             "commentable_type" => [
                 "required",
                 "string",
-                Rule::in($allowedAliases),
+                Rule::in(array_keys(PolymorphicRelations::commentables())),
             ],
             "commentable_id" => [
                 "required",
