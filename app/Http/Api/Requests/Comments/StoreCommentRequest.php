@@ -6,10 +6,10 @@ namespace App\Http\Api\Requests\Comments;
 
 use App\Http\Payloads\Comments\NewComment;
 use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Database\Eloquent\Relations\Relation;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 final class StoreCommentRequest extends FormRequest
 {
@@ -28,28 +28,36 @@ final class StoreCommentRequest extends FormRequest
      */
     public function rules(): array
     {
+        // Models that a comment can belong to
+        $allowedAliases = ["task", "project"];
+
+        // Get the type
+        $alias = $this->input("commentable_type");
+
+        // Test if the type is a string and matches one of the allowed models
+        $modelClass =
+            is_string($alias) && in_array($alias, $allowedAliases, true)
+                ? Relation::getMorphedModel($alias)
+                : null;
+
         return [
             "commentable_type" => [
                 "required",
                 "string",
-                Rule::in(["task", "project"]),
+                Rule::in($allowedAliases),
             ],
             "commentable_id" => [
                 "required",
                 "ulid",
-                function ($attribute, $value, $fail) {
-                    $existsInTasks = DB::table("tasks")
-                        ->where("id", $value)
-                        ->exists();
-
-                    $existsInProjects = DB::table("projects")
-                        ->where("id", $value)
-                        ->exists();
-
-                    if (!$existsInTasks && !$existsInProjects) {
-                        $fail("The selected {$attribute} is invalid.");
-                    }
-                },
+                Rule::when(
+                    $modelClass !== null,
+                    fn() => [
+                        Rule::exists(
+                            $modelClass,
+                            new $modelClass()->getKeyName(),
+                        ),
+                    ],
+                ),
             ],
             "content" => ["required", "string"],
         ];
