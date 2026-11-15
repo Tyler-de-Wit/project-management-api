@@ -6,6 +6,7 @@ use App\Models\Comment;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\Support\PolymorphicRelations;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -38,13 +39,13 @@ final class CommentFactory extends Factory
                 return $collection->aggregate([['$sample' => ["size" => 1]]]);
             })->first();
 
-            $randomCommentableType = "task";
+            $randomCommentableType = PolymorphicRelations::COMMENTABLE_TASK;
         } else {
             $randomCommentable = Project::raw(function ($collection) {
                 return $collection->aggregate([['$sample' => ["size" => 1]]]);
             })->first();
 
-            $randomCommentableType = "project";
+            $randomCommentableType = PolymorphicRelations::COMMENTABLE_PROJECT;
         }
 
         return [
