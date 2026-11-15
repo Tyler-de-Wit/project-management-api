@@ -9,6 +9,7 @@ use App\Models\Comment;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\Support\PolymorphicRelations;
 use Illuminate\Support\Facades\Bus;
 
 beforeEach(function (): void {
@@ -19,7 +20,7 @@ beforeEach(function (): void {
     $this->comment = Comment::factory()->create([
         "user_id" => $this->user->id,
         "commentable_id" => $this->task->id,
-        "commentable_type" => "task",
+        "commentable_type" => PolymorphicRelations::COMMENTABLE_TASK,
         "content" => "Content for original comment",
     ]);
 
@@ -35,7 +36,7 @@ it("accepts a request to create a comment", function (): void {
     $this->postJson("/api/v1/comments", [
         "user_id" => $this->user->id,
         "commentable_id" => $this->project->id,
-        "commentable_type" => "project",
+        "commentable_type" => PolymorphicRelations::COMMENTABLE_PROJECT,
         "content" => "Content for new comment",
     ])->assertAccepted();
 
@@ -71,7 +72,7 @@ it("accepts a request to update a comment", function (): void {
     $this->putJson("/api/v1/comments/" . $this->comment->getKey(), [
         "user_id" => $this->user->id,
         "commentable_id" => $this->task->id,
-        "commentable_type" => "task",
+        "commentable_type" => PolymorphicRelations::COMMENTABLE_TASK,
         "content" => "Content for updated comment",
     ])->assertAccepted();
 

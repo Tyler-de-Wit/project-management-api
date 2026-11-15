@@ -8,6 +8,7 @@ use App\Models\Comment;
 use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
+use App\Support\PolymorphicRelations;
 use Illuminate\Support\Facades\Bus;
 use Illuminate\Support\Str;
 
@@ -19,7 +20,7 @@ beforeEach(function (): void {
     $this->comment = Comment::factory()->create([
         "user_id" => $this->user->id,
         "commentable_id" => $this->task->id,
-        "commentable_type" => "task",
+        "commentable_type" => PolymorphicRelations::COMMENTABLE_TASK,
         "content" => "Content for original comment",
     ]);
 
