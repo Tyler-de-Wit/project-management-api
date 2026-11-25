@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Support\PolymorphicRelations;
+use App\Support\WorkspaceContext;
 use Illuminate\Support\ServiceProvider;
 
 final class AppServiceProvider extends ServiceProvider
@@ -12,7 +13,7 @@ final class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(WorkspaceContext::class);
     }
 
     /**
@@ -21,5 +22,6 @@ final class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         PolymorphicRelations::enforceMorphMap();
+        WorkspaceContext::registerQueueHandling();
     }
 }
