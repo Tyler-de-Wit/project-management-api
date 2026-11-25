@@ -18,6 +18,7 @@ Route::prefix('v1')->group(static function (): void {
         Route::prefix('comments')->group(base_path(path: 'routes/api/comments.php'));
         Route::prefix('tags')->group(base_path(path: 'routes/api/tags.php'));
         Route::prefix('attachments')->group(base_path(path: 'routes/api/attachments.php'));
+        Route::prefix('summaries')->group(base_path(path: 'routes/api/summaries.php'));
     });
 });
 
