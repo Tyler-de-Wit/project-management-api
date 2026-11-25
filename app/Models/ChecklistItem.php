@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasMongoUlidKey;
 use Database\Factories\ChecklistItemFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use MongoDB\Laravel\Eloquent\Model;
 final class ChecklistItem extends Model
 {
     /** @use HasFactory<ChecklistItemFactory> */
-    use HasFactory, HasMongoUlidKey;
+    use BelongsToWorkspace, HasFactory, HasMongoUlidKey;
 
     protected $connection = 'mongodb';
 

@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasMongoUlidKey;
 use Database\Factories\CommentFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,7 +15,7 @@ use MongoDB\Laravel\Eloquent\Model;
 final class Comment extends Model
 {
     /** @use HasFactory<CommentFactory> */
-    use HasFactory, HasMongoUlidKey;
+    use BelongsToWorkspace, HasFactory, HasMongoUlidKey;
 
     protected $connection = 'mongodb';
 

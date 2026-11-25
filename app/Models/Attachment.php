@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasMongoUlidKey;
 use Carbon\CarbonInterface;
 use Database\Factories\AttachmentFactory;
@@ -33,9 +34,10 @@ use MongoDB\Laravel\Eloquent\Model;
  */
 final class Attachment extends Model
 {
+    use BelongsToWorkspace;
+
     /** @use HasFactory<AttachmentFactory> */
     use HasFactory;
-
     use HasMongoUlidKey;
     use SoftDeletes;
 

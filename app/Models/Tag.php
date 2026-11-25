@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasMongoUlidKey;
 use Database\Factories\TagFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -13,7 +14,7 @@ use MongoDB\Laravel\Eloquent\Model;
 final class Tag extends Model
 {
     /** @use HasFactory<TagFactory> */
-    use HasFactory, HasMongoUlidKey;
+    use BelongsToWorkspace, HasFactory, HasMongoUlidKey;
 
     protected $connection = 'mongodb';
 

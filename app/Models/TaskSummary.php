@@ -4,12 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToWorkspace;
 use App\Models\Concerns\HasMongoUlidKey;
 use MongoDB\Laravel\Eloquent\Model;
 
 final class TaskSummary extends Model
 {
-    use HasMongoUlidKey;
+    use BelongsToWorkspace, HasMongoUlidKey;
 
     /**
      * The database connection that should be used by the model.
