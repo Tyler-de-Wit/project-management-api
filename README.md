@@ -56,6 +56,16 @@ npm run build
 php artisan db:seed
 ```
 
+### Workspaces
+
+The workspace migration creates an empty `workspace` collection before the other collections. Set `SEED_WORKSPACE_COUNT` in `.env` to choose how many workspaces to seed (default: 1). Each workspace receives the full amount of the other resources. For example, `SEED_WORKSPACE_COUNT=10` creates ten complete sets. These counts assume a fresh database; rerunning the seeders adds additional sample records.
+
+Workspaces use email addresses such as `client-2@example.com`. All seeded clients use the password `password`.
+
+Send `X-Workspace: workspace-2` on login and every authenticated API request, together with the bearer token after login. A token can only access the workspace assigned to its user. Missing or malformed headers return 400, mismatched membership returns 403, and resources in another workspace return 404.
+
+Resource jobs carry their workspace context in the queue payload. Jobs without workspace context will fail closed. Commands and seeders that create or query workspace resources must set `App\Support\WorkspaceContext` explicitly. The database seeder establishes a separate workspace context while running the resource seeders for each workspace.
+
 ## 4. Major Functionality
 
 The application provides the following functionality.
