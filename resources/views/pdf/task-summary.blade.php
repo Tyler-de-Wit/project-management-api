@@ -35,7 +35,7 @@
         </p>
         <h1>Task Summary</h1>
         <p class="report-meta">
-            Snapshot: {{ $summary->snapshot_at->toIso8601String() }}
+            Snapshot: {{ $summary->created_at->toIso8601String() }}
         </p>
         <p class="report-meta">
             Summary type: {{ ucfirst($detail) }}
@@ -373,7 +373,7 @@
         <p>Project Management API &bull; Task Summary Report</p>
         <p>
             Generated on
-            {{ $summary->snapshot_at->format('d F Y, H:i') }}
+            {{ $summary->created_at->format('d F Y, H:i') }}
         </p>
     </footer>
 </body>

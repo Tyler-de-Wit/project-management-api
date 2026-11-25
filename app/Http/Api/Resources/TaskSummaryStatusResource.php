@@ -28,10 +28,10 @@ final class TaskSummaryStatusResource extends JsonResource
         return [
             'id' => $this->getKey(),
             'task_id' => $this->task_id,
-            'detail' => $this->detail,
-            'status' => $this->status,
             'active' => $this->active,
-            'snapshot_at' => $this->snapshot_at,
+            'status' => $this->status,
+            'detail' => $this->detail,
+            'created' => new CreatedResource($this),
         ];
     }
 }

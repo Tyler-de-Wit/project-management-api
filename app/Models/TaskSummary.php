@@ -38,7 +38,6 @@ final class TaskSummary extends Model
         'detail',
         'output_url',
         'file_path',
-        'snapshot_at',
     ];
 
     /**
@@ -48,6 +47,6 @@ final class TaskSummary extends Model
      */
     protected function casts(): array
     {
-        return ['snapshot_at' => 'datetime'];
+        return ['created_at' => 'datetime'];
     }
 }

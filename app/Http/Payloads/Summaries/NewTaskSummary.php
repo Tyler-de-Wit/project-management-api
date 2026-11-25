@@ -4,8 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Payloads\Summaries;
 
-use Illuminate\Support\Carbon;
-
 final readonly class NewTaskSummary
 {
     /**
@@ -22,7 +20,6 @@ final readonly class NewTaskSummary
      *               detail: string,
      *               status: string,
      *               active: bool,
-     *               snapshot_at: Carbon,
      *               }
      */
     public function toArray(): array
@@ -32,7 +29,6 @@ final readonly class NewTaskSummary
             'detail' => $this->detail,
             'status' => 'pending',
             'active' => true,
-            'snapshot_at' => now(),
         ];
     }
 }
