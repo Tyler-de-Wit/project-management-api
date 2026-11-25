@@ -9,9 +9,9 @@ use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\UserSeeder;
 use Illuminate\Foundation\Testing\DatabaseMigrations;
 use Illuminate\Support\Facades\Log;
-use Tests\TestCase;
+use Tests\FeatureTestCase;
 
-final class LoginTest extends TestCase
+final class LoginTest extends FeatureTestCase
 {
     use DatabaseMigrations {
         runDatabaseMigrations as protected runVerifiedDatabaseMigrations;
@@ -38,7 +38,7 @@ final class LoginTest extends TestCase
         $response = $this->withServerVariables([
             'REMOTE_ADDR' => '127.0.0.1',
         ])->postJson('/api/v1/auth/login', [
-            'email' => UserSeeder::CLIENT_EMAIL,
+            'email' => 'client-1@example.com',
             'password' => UserSeeder::CLIENT_PASSWORD,
         ]);
 
