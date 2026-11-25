@@ -6,9 +6,11 @@ namespace App\Http\Api\Requests\ChecklistItems;
 
 use App\Http\Payloads\ChecklistItems\NewChecklistItem;
 use App\Models\ChecklistItem;
+use App\Support\WorkspaceContext;
 use Closure;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class UpdateChecklistItemRequest extends FormRequest
 {
@@ -42,7 +44,7 @@ final class UpdateChecklistItemRequest extends FormRequest
                     }
                 },
             ],
-            'task_id' => ['sometimes', 'required', 'exists:tasks,_id'],
+            'task_id' => ['sometimes', 'required', Rule::exists('tasks', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
         ];
     }
 

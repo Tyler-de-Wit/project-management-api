@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Http\Api\Requests\Tasks;
 
 use App\Http\Payloads\Tasks\NewTask;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -27,7 +28,7 @@ final class StoreTaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'assigned_to' => ['nullable', 'string', 'exists:users,_id'],
+            'assigned_to' => ['nullable', 'string', Rule::exists('users', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'name' => ['string'],
             'description' => ['nullable', 'string'],
             'status' => ['required', Rule::in(['todo', 'in_progress', 'done'])],
@@ -38,6 +39,7 @@ final class StoreTaskRequest extends FormRequest
             ],
             'tag_ids.*' => [
                 'string',
+                Rule::exists('tags', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail()),
             ],
         ];
     }

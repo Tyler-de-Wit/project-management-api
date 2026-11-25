@@ -6,6 +6,7 @@ namespace App\Http\Api\Requests\Comments;
 
 use App\Http\Payloads\Comments\NewComment;
 use App\Support\PolymorphicRelations;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -51,7 +52,7 @@ final class StoreCommentRequest extends FormRequest
                         Rule::exists(
                             $modelClass,
                             new $modelClass()->getKeyName(),
-                        ),
+                        )->where('workspace_id', app(WorkspaceContext::class)->idOrFail()),
                     ],
                 ),
             ],

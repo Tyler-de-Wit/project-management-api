@@ -5,7 +5,9 @@ declare(strict_types=1);
 namespace App\Http\Api\Requests\Attachments;
 
 use App\Http\Payloads\Attachments\NewAttachment;
+use App\Support\WorkspaceContext;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class StoreAttachmentRequest extends FormRequest
 {
@@ -21,9 +23,9 @@ final class StoreAttachmentRequest extends FormRequest
     {
         return [
             'path' => ['required', 'string'],
-            'attachmentable_id' => ['required', 'ulid', 'exists:tasks,_id'],
+            'attachmentable_id' => ['required', 'ulid', Rule::exists('tasks', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'attachmentable_type' => ['required', 'string', 'in:task'],
-            'uploaded_by' => ['required', 'ulid', 'exists:users,_id'],
+            'uploaded_by' => ['required', 'ulid', Rule::exists('users', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'disk' => ['nullable', 'string', 'max:255'],
             'original_name' => ['nullable', 'string', 'max:255'],
             'mime_type' => ['nullable', 'string', 'max:255'],

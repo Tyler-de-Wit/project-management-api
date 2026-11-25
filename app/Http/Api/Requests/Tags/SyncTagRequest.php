@@ -6,8 +6,10 @@ namespace App\Http\Api\Requests\Tags;
 
 use App\Http\Payloads\Tags\SyncTags;
 use App\Models\Task;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class SyncTagRequest extends FormRequest
 {
@@ -32,7 +34,7 @@ final class SyncTagRequest extends FormRequest
                 'required',
                 'string',
                 'distinct',
-                'exists:tags,_id',
+                Rule::exists('tags', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail()),
             ],
         ];
     }

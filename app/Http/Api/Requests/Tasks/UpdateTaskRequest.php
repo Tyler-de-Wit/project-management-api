@@ -6,6 +6,7 @@ namespace App\Http\Api\Requests\Tasks;
 
 use App\Http\Payloads\Tasks\NewTask;
 use App\Models\Task;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
@@ -28,8 +29,8 @@ final class UpdateTaskRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_id' => ['sometimes', 'required', 'string', 'exists:projects,id'],
-            'assigned_to' => ['sometimes', 'nullable', 'string', 'exists:users,_id'],
+            'project_id' => ['sometimes', 'required', 'string', Rule::exists('projects', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
+            'assigned_to' => ['sometimes', 'nullable', 'string', Rule::exists('users', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'name' => ['sometimes', 'required', 'string', 'max:255'],
             'description' => ['sometimes', 'nullable', 'string'],
             'status' => ['sometimes', 'required', Rule::in(['todo', 'in_progress', 'done'])],
@@ -41,6 +42,7 @@ final class UpdateTaskRequest extends FormRequest
             ],
             'tag_ids.*' => [
                 'string',
+                Rule::exists('tags', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail()),
             ],
         ];
     }

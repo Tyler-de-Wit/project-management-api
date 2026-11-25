@@ -7,6 +7,7 @@ namespace App\Http\Api\Requests\Comments;
 use App\Http\Payloads\Comments\NewComment;
 use App\Models\Comment;
 use App\Support\PolymorphicRelations;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
@@ -39,14 +40,12 @@ final class UpdateCommentRequest extends FormRequest
 
         return [
             'commentable_type' => [
-                'sometimes',
-                'required',
+                'required_with:commentable_id',
                 'string',
                 Rule::in(array_keys(PolymorphicRelations::commentables())),
             ],
             'commentable_id' => [
-                'sometimes',
-                'required',
+                'required_with:commentable_type',
                 'ulid',
                 Rule::when(
                     $modelClass !== null,
@@ -54,7 +53,7 @@ final class UpdateCommentRequest extends FormRequest
                         Rule::exists(
                             $modelClass,
                             new $modelClass()->getKeyName(),
-                        ),
+                        )->where('workspace_id', app(WorkspaceContext::class)->idOrFail()),
                     ],
                 ),
             ],

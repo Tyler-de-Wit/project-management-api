@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Api\Requests\Auth;
 
+use App\Support\WorkspaceContext;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -28,7 +29,7 @@ final class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt(array_merge($this->only('email', 'password')))) {
+        if (! Auth::attempt(array_merge($this->only('email', 'password'), ['workspace_id' => app(WorkspaceContext::class)->idOrFail()]))) {
             RateLimiter::hit($this->throttleKey());
             throw ValidationException::withMessages(['email' => __('auth.failed')]);
         }

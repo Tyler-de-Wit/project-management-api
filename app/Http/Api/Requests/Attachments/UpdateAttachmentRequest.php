@@ -6,8 +6,10 @@ namespace App\Http\Api\Requests\Attachments;
 
 use App\Http\Payloads\Attachments\NewAttachment;
 use App\Models\Attachment;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class UpdateAttachmentRequest extends FormRequest
 {
@@ -28,9 +30,9 @@ final class UpdateAttachmentRequest extends FormRequest
     {
         return [
             'path' => ['sometimes', 'required', 'string'],
-            'attachmentable_id' => ['sometimes', 'required', 'ulid', 'exists:tasks,_id'],
+            'attachmentable_id' => ['sometimes', 'required', 'ulid', Rule::exists('tasks', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'attachmentable_type' => ['sometimes', 'required', 'string', 'in:task'],
-            'uploaded_by' => ['sometimes', 'required', 'ulid', 'exists:users,_id'],
+            'uploaded_by' => ['sometimes', 'required', 'ulid', Rule::exists('users', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'disk' => ['sometimes', 'nullable', 'string', 'max:255'],
             'original_name' => ['sometimes', 'nullable', 'string', 'max:255'],
             'mime_type' => ['sometimes', 'nullable', 'string', 'max:255'],

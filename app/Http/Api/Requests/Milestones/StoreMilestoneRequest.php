@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Http\Api\Requests\Milestones;
 
 use App\Http\Payloads\Milestones\NewMilestone;
+use App\Support\WorkspaceContext;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 final class StoreMilestoneRequest extends FormRequest
 {
@@ -26,7 +28,7 @@ final class StoreMilestoneRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'project_id' => ['required', 'exists:projects,_id'],
+            'project_id' => ['required', Rule::exists('projects', '_id')->where('workspace_id', app(WorkspaceContext::class)->idOrFail())],
             'title' => ['required', 'string'],
             'description' => ['required', 'string'],
             'due_date' => ['required', 'string', 'date_format:Y-m-d'],
