@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::connection('mongodb')->create('projects', function (Blueprint $table) {
+            $table->index('workspace_id');
             $table->index('name');
         });
     }

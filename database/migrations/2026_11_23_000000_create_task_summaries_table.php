@@ -9,6 +9,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::connection('mongodb')->create('task_summaries', function (Blueprint $table) {
+            $table->index('workspace_id');
             $table->unique(
                 ['task_id', 'detail'],
                 'one_active_task_summary',

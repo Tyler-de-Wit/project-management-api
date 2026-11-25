@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::connection('mongodb')->create('checklist_items', function (Blueprint $table) {
+            $table->index('workspace_id');
             $table->index('completed');
             $table->index('task_id');
         });

@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::connection('mongodb')->create('tasks', function (Blueprint $table) {
+            $table->index('workspace_id');
             $table->index('assigned_to');
             $table->index('status');
             $table->index('due_date');

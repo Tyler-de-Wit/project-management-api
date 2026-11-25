@@ -12,6 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::connection('mongodb')->create('comments', function (Blueprint $collection) {
+            $collection->index('workspace_id');
             $collection->index(['commentable_type', 'commentable_id', 'created_at' => -1]);
             $collection->index(['user_id', 'created_at' => -1]);
         });
