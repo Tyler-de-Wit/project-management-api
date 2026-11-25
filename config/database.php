@@ -193,4 +193,6 @@ return [
 
     ],
 
+    // The number of workspaces to seed when running the database seeder
+    'workspaces' => env('SEED_WORKSPACE_COUNT', 1),
 ];
