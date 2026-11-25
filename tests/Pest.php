@@ -2,6 +2,6 @@
 
 declare(strict_types=1);
 
-use Tests\TestCase;
+use Tests\FeatureTestCase;
 
-pest()->extend(TestCase::class)->in('Feature');
+pest()->extend(FeatureTestCase::class)->in('Feature');
