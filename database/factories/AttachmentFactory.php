@@ -5,6 +5,7 @@ namespace Database\Factories;
 use App\Models\Attachment;
 use App\Models\Task;
 use App\Models\User;
+use App\Support\WorkspaceContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -26,15 +27,10 @@ final class AttachmentFactory extends Factory
      */
     public function definition(): array
     {
-        // Get a random task to assign the attachment to
-        $randomTask = Task::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ['size' => 1]]]);
-        })->first();
-
-        // Get a random user to assign the attachment to
-        $randomUser = User::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ['size' => 1]]]);
-        })->first();
+        $workspaceId = app(WorkspaceContext::class)->idOrFail();
+        $randomTask = Task::query()->first() ?? Task::factory()->create();
+        $randomUser = User::query()->where('workspace_id', $workspaceId)->first()
+            ?? User::factory()->create();
 
         // Generate a random file extension for the attachment
         $randomFileExtension = fake()->fileExtension();
@@ -43,6 +39,7 @@ final class AttachmentFactory extends Factory
         $randomFileName = fake()->word().'.'.$randomFileExtension;
 
         return [
+            'workspace_id' => $workspaceId,
             'path' => '/attachments'.'/'.$randomFileName,
             'attachmentable_id' => $randomTask->id,
             'attachmentable_type' => 'task',

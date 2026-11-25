@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\Milestone;
 use App\Models\Project;
+use App\Support\WorkspaceContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -25,12 +26,10 @@ final class MilestoneFactory extends Factory
      */
     public function definition(): array
     {
-        // Get a random project to assign the milestone to
-        $randomProject = Project::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ['size' => 1]]]);
-        })->first();
+        $randomProject = Project::query()->first() ?? Project::factory()->create();
 
         return [
+            'workspace_id' => app(WorkspaceContext::class)->idOrFail(),
             'title' => fake()->sentence(6),
             'description' => fake()->paragraph(4),
             'due_date' => fake()

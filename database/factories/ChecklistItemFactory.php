@@ -4,6 +4,7 @@ namespace Database\Factories;
 
 use App\Models\ChecklistItem;
 use App\Models\Task;
+use App\Support\WorkspaceContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -25,12 +26,10 @@ final class ChecklistItemFactory extends Factory
      */
     public function definition(): array
     {
-        // Get a random task to assign the checklist item to
-        $randomTask = Task::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ['size' => 1]]]);
-        })->first();
+        $randomTask = Task::query()->first() ?? Task::factory()->create();
 
         return [
+            'workspace_id' => app(WorkspaceContext::class)->idOrFail(),
             'label' => fake()->sentence(6),
             'completed' => (int) fake()->boolean(50),
             'task_id' => $randomTask->id,

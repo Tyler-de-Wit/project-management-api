@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Models\Tag;
+use App\Support\WorkspaceContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -25,6 +26,7 @@ final class TagFactory extends Factory
     public function definition(): array
     {
         return [
+            'workspace_id' => app(WorkspaceContext::class)->idOrFail(),
             'name' => fake()->sentence(3),
             'color' => fake()->randomElement([
                 'red',

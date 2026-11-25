@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\Task;
 use App\Models\User;
 use App\Support\PolymorphicRelations;
+use App\Support\WorkspaceContext;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -28,27 +29,20 @@ final class CommentFactory extends Factory
      */
     public function definition(): array
     {
-        // Get a random user to assign the comment to
-        $randomUser = User::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ['size' => 1]]]);
-        })->first();
+        $workspaceId = app(WorkspaceContext::class)->idOrFail();
+        $randomUser = User::query()->where('workspace_id', $workspaceId)->first()
+            ?? User::factory()->create();
 
-        // 50 / 50 chance to get a random task or project
         if (mt_rand(0, 1) === 1) {
-            $randomCommentable = Task::raw(function ($collection) {
-                return $collection->aggregate([['$sample' => ['size' => 1]]]);
-            })->first();
-
+            $randomCommentable = Task::query()->first() ?? Task::factory()->create();
             $randomCommentableType = PolymorphicRelations::COMMENTABLE_TASK;
         } else {
-            $randomCommentable = Project::raw(function ($collection) {
-                return $collection->aggregate([['$sample' => ['size' => 1]]]);
-            })->first();
-
+            $randomCommentable = Project::query()->first() ?? Project::factory()->create();
             $randomCommentableType = PolymorphicRelations::COMMENTABLE_PROJECT;
         }
 
         return [
+            'workspace_id' => $workspaceId,
             'user_id' => $randomUser->id,
             'commentable_id' => $randomCommentable->id,
             'commentable_type' => $randomCommentableType,
