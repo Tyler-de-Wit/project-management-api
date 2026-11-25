@@ -30,29 +30,29 @@ final class CommentFactory extends Factory
     {
         // Get a random user to assign the comment to
         $randomUser = User::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         // 50 / 50 chance to get a random task or project
         if (mt_rand(0, 1) === 1) {
             $randomCommentable = Task::raw(function ($collection) {
-                return $collection->aggregate([['$sample' => ["size" => 1]]]);
+                return $collection->aggregate([['$sample' => ['size' => 1]]]);
             })->first();
 
             $randomCommentableType = PolymorphicRelations::COMMENTABLE_TASK;
         } else {
             $randomCommentable = Project::raw(function ($collection) {
-                return $collection->aggregate([['$sample' => ["size" => 1]]]);
+                return $collection->aggregate([['$sample' => ['size' => 1]]]);
             })->first();
 
             $randomCommentableType = PolymorphicRelations::COMMENTABLE_PROJECT;
         }
 
         return [
-            "user_id" => $randomUser->id,
-            "commentable_id" => $randomCommentable->id,
-            "commentable_type" => $randomCommentableType,
-            "content" => fake()->paragraph(4),
+            'user_id' => $randomUser->id,
+            'commentable_id' => $randomCommentable->id,
+            'commentable_type' => $randomCommentableType,
+            'content' => fake()->paragraph(4),
         ];
     }
 }

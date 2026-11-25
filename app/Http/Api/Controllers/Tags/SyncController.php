@@ -22,14 +22,14 @@ final readonly class SyncController
         Task $task,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatchSync(
+            callback: fn () => $this->bus->dispatchSync(
                 new SyncTaskTags(task: $task, payload: $request->payload($task)),
             ),
-            name: "sync-tags",
+            name: 'sync-tags',
         );
 
         return new MessageResponse(
-            "Task Tag sync accepted.",
+            'Task Tag sync accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

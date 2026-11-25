@@ -26,8 +26,8 @@ final class StoreTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["required", "unique:tags", "string"],
-            "color" => ["required", "string"],
+            'name' => ['required', 'unique:tags', 'string'],
+            'color' => ['required', 'string'],
         ];
     }
 
@@ -36,8 +36,8 @@ final class StoreTagRequest extends FormRequest
         $data = $this->validated();
 
         return new NewTag(
-            name: (string) $data["name"],
-            color: (string) $data["color"],
+            name: (string) $data['name'],
+            color: (string) $data['color'],
         );
     }
 }

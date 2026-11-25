@@ -15,15 +15,15 @@ beforeEach(function (): void {
     $this->user = User::factory()->create();
     $this->project = Project::factory()->create();
     $this->milestone = Milestone::factory()->create([
-        "title" => "Original Milestone",
-        "description" => "Description for original milestone",
-        "due_date" => "2026-12-12",
-        "completed_at" => "2026-11-11",
-        "project_id" => $this->project->id,
+        'title' => 'Original Milestone',
+        'description' => 'Description for original milestone',
+        'due_date' => '2026-12-12',
+        'completed_at' => '2026-11-11',
+        'project_id' => $this->project->id,
     ]);
 
     // Arrange a Personal Access Token for the user
-    $token = $this->user->createToken("test-token")->plainTextToken;
+    $token = $this->user->createToken('test-token')->plainTextToken;
     $this->withToken($token);
 
     // Arrange a non existant ULID for the missing resource tests
@@ -31,12 +31,12 @@ beforeEach(function (): void {
 });
 
 it(
-    "fails a request when data to create a milestone fails validation",
+    'fails a request when data to create a milestone fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->postJson("/api/v1/milestones", [])->assertUnprocessable();
+        $this->postJson('/api/v1/milestones', [])->assertUnprocessable();
 
         // Assert the job was not run
         Bus::assertNotDispatched(CreateNewMilestone::class);
@@ -44,17 +44,17 @@ it(
 );
 
 it(
-    "fails a request when data to update a milestone fails validation",
+    'fails a request when data to update a milestone fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->putJson("/api/v1/milestones/" . $this->milestone->getKey(), [
-            "title" => 1,
-            "description" => 2,
-            "due_date" => 3,
-            "completed_at" => 4,
-            "project_id" => 5,
+        $this->putJson('/api/v1/milestones/'.$this->milestone->getKey(), [
+            'title' => 1,
+            'description' => 2,
+            'due_date' => 3,
+            'completed_at' => 4,
+            'project_id' => 5,
         ])->assertUnprocessable();
 
         // Assert the job was not run
@@ -67,28 +67,28 @@ it(
     function (): void {
         // Act and Assert that the HTTP response was 404
         $this->getJson(
-            "/api/v1/milestones/" . $this->nonExistentUlid,
+            '/api/v1/milestones/'.$this->nonExistentUlid,
         )->assertNotFound();
         $this->putJson(
-            "/api/v1/milestones/" . $this->nonExistentUlid,
+            '/api/v1/milestones/'.$this->nonExistentUlid,
         )->assertNotFound();
         $this->deleteJson(
-            "/api/v1/milestones/" . $this->nonExistentUlid,
+            '/api/v1/milestones/'.$this->nonExistentUlid,
         )->assertNotFound();
     },
 );
 
 it(
-    "requires a Sanctum-authenticated user to view a milestone",
+    'requires a Sanctum-authenticated user to view a milestone',
     function (): void {
         // Send request without authorisation header to mimic an unauthenticated user
         $this->withHeaders([
-            "Authorization" => "",
+            'Authorization' => '',
         ]);
 
         // Act and Assert that the HTTP response was 401
         $this->getJson(
-            "/api/v1/milestones/" . $this->milestone->getKey(),
+            '/api/v1/milestones/'.$this->milestone->getKey(),
         )->assertUnauthorized();
     },
 );

@@ -19,12 +19,12 @@ final readonly class DeleteController
     public function __invoke(Tag $tag): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(new DeleteTag(tag: $tag)),
-            name: "delete-tag",
+            callback: fn () => $this->bus->dispatch(new DeleteTag(tag: $tag)),
+            name: 'delete-tag',
         );
 
         return new MessageResponse(
-            "Tag delete accepted.",
+            'Tag delete accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

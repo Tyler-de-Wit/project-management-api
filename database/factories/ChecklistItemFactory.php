@@ -27,13 +27,13 @@ final class ChecklistItemFactory extends Factory
     {
         // Get a random task to assign the checklist item to
         $randomTask = Task::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         return [
-            "label" => fake()->sentence(6),
-            "completed" => (int) fake()->boolean(50),
-            "task_id" => $randomTask->id,
+            'label' => fake()->sentence(6),
+            'completed' => (int) fake()->boolean(50),
+            'task_id' => $randomTask->id,
         ];
     }
 }

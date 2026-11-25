@@ -13,17 +13,17 @@ use Illuminate\Database\Eloquent\Relations\Relation;
 final class PolymorphicRelations
 {
     // Model aliases
-    public const ATTACHMENTABLE_PROJECT = "project";
+    public const ATTACHMENTABLE_PROJECT = 'project';
 
-    public const ATTACHMENTABLE_TASK = "task";
+    public const ATTACHMENTABLE_TASK = 'task';
 
-    public const ATTACHMENTABLE_MILESTONE = "milestone";
+    public const ATTACHMENTABLE_MILESTONE = 'milestone';
 
-    public const COMMENTABLE_PROJECT = "project";
+    public const COMMENTABLE_PROJECT = 'project';
 
-    public const COMMENTABLE_TASK = "task";
+    public const COMMENTABLE_TASK = 'task';
 
-    public const USER = "user";
+    public const USER = 'user';
 
     /**
      * Resolve the aliases to their corresponding Eloquent model
@@ -141,7 +141,7 @@ final class PolymorphicRelations
         foreach ($allowedTypes as $alias => $class) {
             if (
                 $normalised === $alias ||
-                $normalised === $alias . "s" ||
+                $normalised === $alias.'s' ||
                 $normalised === mb_strtolower($class) ||
                 $normalised === mb_strtolower(class_basename($class))
             ) {

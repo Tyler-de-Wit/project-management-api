@@ -19,14 +19,14 @@ final readonly class DeleteController
     public function __invoke(Comment $comment): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new DeleteComment(comment: $comment),
             ),
-            name: "delete-comment",
+            name: 'delete-comment',
         );
 
         return new MessageResponse(
-            message: "Comment delete accepted.",
+            message: 'Comment delete accepted.',
             status: Response::HTTP_ACCEPTED,
         );
     }

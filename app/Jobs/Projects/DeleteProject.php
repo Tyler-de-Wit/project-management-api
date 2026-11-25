@@ -18,7 +18,7 @@ final class DeleteProject implements ShouldQueue
     {
         // Remove that project's id from all tasks that it belonged to in the tasks table
         $this->project->tasks()->update([
-            "project_id" => null,
+            'project_id' => null,
         ]);
 
         // Remove all comments that belonged to the project from the comments table

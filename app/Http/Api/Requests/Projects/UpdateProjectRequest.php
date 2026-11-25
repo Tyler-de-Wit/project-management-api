@@ -27,8 +27,8 @@ final class UpdateProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["sometimes", "required", "string"],
-            "description" => ["sometimes", "required", "string"],
+            'name' => ['sometimes', 'required', 'string'],
+            'description' => ['sometimes', 'required', 'string'],
         ];
     }
 
@@ -37,8 +37,8 @@ final class UpdateProjectRequest extends FormRequest
         $data = $this->validated();
 
         return new NewProject(
-            name: (string) ($data["name"] ?? $project->name),
-            description: (string) ($data["description"] ??
+            name: (string) ($data['name'] ?? $project->name),
+            description: (string) ($data['description'] ??
                 $project->description),
         );
     }

@@ -18,7 +18,7 @@ final class DeleteTag implements ShouldQueue
     public function handle(): void
     {
         // Find tasks containing this tag's id
-        $tasks = Task::where("tag_ids", $this->tag->id)->get();
+        $tasks = Task::where('tag_ids', $this->tag->id)->get();
 
         foreach ($tasks as $task) {
             // Get the tag ids
@@ -29,7 +29,7 @@ final class DeleteTag implements ShouldQueue
 
             // Update the tag_ids in the tasks table
             $task->update([
-                "tag_ids" => $tagIds,
+                'tag_ids' => $tagIds,
             ]);
         }
 

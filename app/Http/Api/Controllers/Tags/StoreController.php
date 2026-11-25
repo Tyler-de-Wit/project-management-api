@@ -19,14 +19,14 @@ final readonly class StoreController
     public function __invoke(StoreTagRequest $request): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 command: new CreateNewTag(payload: $request->payload()),
             ),
-            name: "create-new-tag",
+            name: 'create-new-tag',
         );
 
         return new MessageResponse(
-            message: "We have accepted your request.",
+            message: 'We have accepted your request.',
             status: Response::HTTP_ACCEPTED,
         );
     }

@@ -20,8 +20,8 @@ final readonly class NewProject
     public function toArray(): array
     {
         return [
-            "name" => $this->name,
-            "description" => $this->description,
+            'name' => $this->name,
+            'description' => $this->description,
         ];
     }
 }

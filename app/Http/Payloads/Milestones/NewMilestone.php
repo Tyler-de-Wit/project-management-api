@@ -26,11 +26,11 @@ final readonly class NewMilestone
     public function toArray(): array
     {
         return [
-            "project_id" => $this->projectId,
-            "title" => $this->title,
-            "description" => $this->description,
-            "due_date" => $this->dueDate,
-            "completed_at" => $this->completedAt,
+            'project_id' => $this->projectId,
+            'title' => $this->title,
+            'description' => $this->description,
+            'due_date' => $this->dueDate,
+            'completed_at' => $this->completedAt,
         ];
     }
 }

@@ -22,17 +22,17 @@ final readonly class UpdateController
         Milestone $milestone,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new UpdateMilestone(
                     milestone: $milestone,
                     payload: $request->payload($milestone),
                 ),
             ),
-            name: "update-milestone",
+            name: 'update-milestone',
         );
 
         return new MessageResponse(
-            "Milestone update accepted.",
+            'Milestone update accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

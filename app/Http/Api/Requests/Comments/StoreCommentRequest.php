@@ -29,7 +29,7 @@ final class StoreCommentRequest extends FormRequest
     public function rules(): array
     {
         // Get the type
-        $alias = $this->input("commentable_type");
+        $alias = $this->input('commentable_type');
 
         // Test if the type is a string and set the model based on that type
         $modelClass = is_string($alias)
@@ -37,17 +37,17 @@ final class StoreCommentRequest extends FormRequest
             : null;
 
         return [
-            "commentable_type" => [
-                "required",
-                "string",
+            'commentable_type' => [
+                'required',
+                'string',
                 Rule::in(array_keys(PolymorphicRelations::commentables())),
             ],
-            "commentable_id" => [
-                "required",
-                "ulid",
+            'commentable_id' => [
+                'required',
+                'ulid',
                 Rule::when(
                     $modelClass !== null,
-                    fn() => [
+                    fn () => [
                         Rule::exists(
                             $modelClass,
                             new $modelClass()->getKeyName(),
@@ -55,7 +55,7 @@ final class StoreCommentRequest extends FormRequest
                     ],
                 ),
             ],
-            "content" => ["required", "string"],
+            'content' => ['required', 'string'],
         ];
     }
 
@@ -67,9 +67,9 @@ final class StoreCommentRequest extends FormRequest
 
         return new NewComment(
             userId: $id,
-            commentableId: $data["commentable_id"],
-            commentableType: (string) $data["commentable_type"],
-            content: (string) $data["content"],
+            commentableId: $data['commentable_id'],
+            commentableType: (string) $data['commentable_type'],
+            content: (string) $data['content'],
         );
     }
 }

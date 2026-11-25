@@ -26,14 +26,14 @@ final class CommentResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "content" => $this->content,
-            "commentable" => [
-                "id" => $this->commentable_id,
-                "type" => $this->commentable_type,
+            'id' => $this->id,
+            'content' => $this->content,
+            'commentable' => [
+                'id' => $this->commentable_id,
+                'type' => $this->commentable_type,
             ],
-            "created" => new CreatedResource($this),
-            "user" => new UserResource($this->whenLoaded("user")),
+            'created' => new CreatedResource($this),
+            'user' => new UserResource($this->whenLoaded('user')),
         ];
     }
 }

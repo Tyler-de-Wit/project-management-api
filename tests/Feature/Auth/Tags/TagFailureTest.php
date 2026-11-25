@@ -13,12 +13,12 @@ beforeEach(function (): void {
     // Arrange a user and a tag for the tests to use
     $this->user = User::factory()->create();
     $this->tag = Tag::factory()->create([
-        "name" => "Original Tag",
-        "color" => "red",
+        'name' => 'Original Tag',
+        'color' => 'red',
     ]);
 
     // Arrange a Personal Access Token for the user
-    $token = $this->user->createToken("test-token")->plainTextToken;
+    $token = $this->user->createToken('test-token')->plainTextToken;
     $this->withToken($token);
 
     // Arrange a non existant ULID for the missing resource tests
@@ -26,12 +26,12 @@ beforeEach(function (): void {
 });
 
 it(
-    "fails a request when data to create a tag fails validation",
+    'fails a request when data to create a tag fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->postJson("/api/v1/tags", [])->assertUnprocessable();
+        $this->postJson('/api/v1/tags', [])->assertUnprocessable();
 
         // Assert the job was not run
         Bus::assertNotDispatched(CreateNewTag::class);
@@ -39,14 +39,14 @@ it(
 );
 
 it(
-    "fails a request when data to update a tag fails validation",
+    'fails a request when data to update a tag fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->putJson("/api/v1/tags/" . $this->tag->getKey(), [
-            "name" => 1,
-            "color" => 2,
+        $this->putJson('/api/v1/tags/'.$this->tag->getKey(), [
+            'name' => 1,
+            'color' => 2,
         ])->assertUnprocessable();
 
         // Assert the job was not run
@@ -56,21 +56,21 @@ it(
 
 it("fails to retrieve an existing tag that doesn't exist", function (): void {
     // Act and Assert that the HTTP response was 404
-    $this->getJson("/api/v1/tags/" . $this->nonExistentUlid)->assertNotFound();
-    $this->putJson("/api/v1/tags/" . $this->nonExistentUlid)->assertNotFound();
+    $this->getJson('/api/v1/tags/'.$this->nonExistentUlid)->assertNotFound();
+    $this->putJson('/api/v1/tags/'.$this->nonExistentUlid)->assertNotFound();
     $this->deleteJson(
-        "/api/v1/tags/" . $this->nonExistentUlid,
+        '/api/v1/tags/'.$this->nonExistentUlid,
     )->assertNotFound();
 });
 
-it("requires a Sanctum-authenticated user to view a tag", function (): void {
+it('requires a Sanctum-authenticated user to view a tag', function (): void {
     // Send request without authorisation header to mimic an unauthenticated user
     $this->withHeaders([
-        "Authorization" => "",
+        'Authorization' => '',
     ]);
 
     // Act and Assert that the HTTP response was 401
     $this->getJson(
-        "/api/v1/tags/" . $this->tag->getKey(),
+        '/api/v1/tags/'.$this->tag->getKey(),
     )->assertUnauthorized();
 });

@@ -13,28 +13,28 @@ use App\Support\Pagination;
 use Illuminate\Support\Facades\Route;
 
 // Get all projects
-Route::get("/", function () {
+Route::get('/', function () {
     $projects = Pagination::simple(Project::query());
 
     return new PaginatedCollectionResponse(
         data: ProjectResource::collection($projects),
     );
-})->name("index");
+})->name('index');
 
 // Create a new project
-Route::post("/", StoreController::class)->name("store");
+Route::post('/', StoreController::class)->name('store');
 
 // Edit a project
-Route::put("/{project}", UpdateController::class)
-    ->whereUlid("project")
-    ->name("update");
+Route::put('/{project}', UpdateController::class)
+    ->whereUlid('project')
+    ->name('update');
 
 // Get a single project
-Route::get("/{project}", ShowController::class)
-    ->whereUlid("project")
-    ->name("show");
+Route::get('/{project}', ShowController::class)
+    ->whereUlid('project')
+    ->name('show');
 
 // Delete a project
-Route::delete("/{project}", DeleteController::class)
-    ->whereUlid("project")
-    ->name("delete");
+Route::delete('/{project}', DeleteController::class)
+    ->whereUlid('project')
+    ->name('delete');

@@ -7,8 +7,9 @@ use Illuminate\Database\Seeder;
 
 class UserSeeder extends Seeder
 {
-    public const CLIENT_EMAIL = "client@example.com";
-    public const CLIENT_PASSWORD = "password";
+    public const CLIENT_EMAIL = 'client@example.com';
+
+    public const CLIENT_PASSWORD = 'password';
 
     /**
      * Run the database seeds.
@@ -16,11 +17,11 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::updateOrCreate(
-            ["email" => self::CLIENT_EMAIL],
+            ['email' => self::CLIENT_EMAIL],
             [
-                "name" => "Test Client",
-                "email" => self::CLIENT_EMAIL,
-                "password" => self::CLIENT_PASSWORD,
+                'name' => 'Test Client',
+                'email' => self::CLIENT_EMAIL,
+                'password' => self::CLIENT_PASSWORD,
             ],
         );
 

@@ -16,22 +16,22 @@ final class Comment extends Model
     /** @use HasFactory<CommentFactory> */
     use HasFactory, HasMongoUlidKey;
 
-    protected $connection = "mongodb";
+    protected $connection = 'mongodb';
 
-    protected $table = "comments";
+    protected $table = 'comments';
 
     /**
      * @var list<string>
      */
     protected $fillable = [
-        "user_id",
-        "commentable_id",
-        "commentable_type",
-        "content",
+        'user_id',
+        'commentable_id',
+        'commentable_type',
+        'content',
     ];
 
     /** @var list<string> */
-    protected $hidden = ["_id"];
+    protected $hidden = ['_id'];
 
     public function commentable(): MorphTo
     {

@@ -30,7 +30,7 @@ final class DeleteTask implements ShouldQueue
 
         // Remove the task's id from all checklist items that it belonged to in the checklist_items table
         $this->task->checklistItems()->update([
-            "task_id" => null,
+            'task_id' => null,
         ]);
 
         // Remove all comments that belonged to the task from the comments table

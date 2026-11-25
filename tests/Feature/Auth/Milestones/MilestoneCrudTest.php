@@ -15,49 +15,49 @@ beforeEach(function (): void {
     $this->user = User::factory()->create();
     $this->project = Project::factory()->create();
     $this->milestone = Milestone::factory()->create([
-        "title" => "Original Milestone",
-        "description" => "Description for original milestone",
-        "due_date" => "2026-12-12",
-        "completed_at" => "2026-11-11",
-        "project_id" => $this->project->id,
+        'title' => 'Original Milestone',
+        'description' => 'Description for original milestone',
+        'due_date' => '2026-12-12',
+        'completed_at' => '2026-11-11',
+        'project_id' => $this->project->id,
     ]);
 
     // Arrange a Personal Access Token for the user
-    $token = $this->user->createToken("test-token")->plainTextToken;
+    $token = $this->user->createToken('test-token')->plainTextToken;
     $this->withToken($token);
 });
 
-it("accepts a request to create a milestone", function (): void {
+it('accepts a request to create a milestone', function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
-    $this->postJson("/api/v1/milestones", [
-        "title" => "New Milestone",
-        "description" => "Description for new milestone",
-        "due_date" => "2026-10-10",
-        "completed_at" => "2026-09-09",
-        "project_id" => $this->project->id,
+    $this->postJson('/api/v1/milestones', [
+        'title' => 'New Milestone',
+        'description' => 'Description for new milestone',
+        'due_date' => '2026-10-10',
+        'completed_at' => '2026-09-09',
+        'project_id' => $this->project->id,
     ])->assertAccepted();
 
     // Assert the job was run
     Bus::assertDispatched(CreateNewMilestone::class);
 });
 
-it("retrieves a list of milestones", function (): void {
+it('retrieves a list of milestones', function (): void {
     // Arrange multiple milestones for the test to use
     Milestone::factory()->count(2)->create();
 
     // Act and Assert that the HTTP response was 200
-    $response = $this->getJson("/api/v1/milestones")->assertOk();
+    $response = $this->getJson('/api/v1/milestones')->assertOk();
 
     // Assert that the response has more than 1 resource
     $this->assertGreaterThan(1, count($response->json()));
 });
 
-it("retrieves an existing milestone", function (): void {
+it('retrieves an existing milestone', function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson(
-        "/api/v1/milestones/" . $this->milestone->getKey(),
+        '/api/v1/milestones/'.$this->milestone->getKey(),
     )->assertOk();
 
     // Assert that the milestone exists in the database
@@ -66,28 +66,28 @@ it("retrieves an existing milestone", function (): void {
     )->toBeTrue();
 });
 
-it("accepts a request to update a milestone", function (): void {
+it('accepts a request to update a milestone', function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
-    $this->putJson("/api/v1/milestones/" . $this->milestone->getKey(), [
-        "title" => "Updated Milestone",
-        "description" => "Description for updated milestone",
-        "due_date" => "2026-08-08",
-        "completed_at" => "2026-07-07",
-        "project_id" => $this->project->id,
+    $this->putJson('/api/v1/milestones/'.$this->milestone->getKey(), [
+        'title' => 'Updated Milestone',
+        'description' => 'Description for updated milestone',
+        'due_date' => '2026-08-08',
+        'completed_at' => '2026-07-07',
+        'project_id' => $this->project->id,
     ])->assertAccepted();
 
     // Assert the job was run
     Bus::assertDispatched(UpdateMilestone::class);
 });
 
-it("accepts a request to delete a milestone", function (): void {
+it('accepts a request to delete a milestone', function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
     $this->deleteJson(
-        "/api/v1/milestones/" . $this->milestone->getKey(),
+        '/api/v1/milestones/'.$this->milestone->getKey(),
     )->assertAccepted();
 
     // Assert the job was run

@@ -19,14 +19,14 @@ final readonly class StoreController
     public function __invoke(StoreMilestoneRequest $request): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 command: new CreateNewMilestone(payload: $request->payload()),
             ),
-            name: "create-new-milestone",
+            name: 'create-new-milestone',
         );
 
         return new MessageResponse(
-            message: "We have accepted your request.",
+            message: 'We have accepted your request.',
             status: Response::HTTP_ACCEPTED,
         );
     }

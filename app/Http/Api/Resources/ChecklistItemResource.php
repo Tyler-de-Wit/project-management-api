@@ -26,10 +26,10 @@ final class ChecklistItemResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "label" => $this->label,
-            "completed" => $this->completed,
-            "task_id" => $this->whenLoaded("task", fn($task) => $task->id),
+            'id' => $this->id,
+            'label' => $this->label,
+            'completed' => $this->completed,
+            'task_id' => $this->whenLoaded('task', fn ($task) => $task->id),
         ];
     }
 }

@@ -15,13 +15,13 @@ beforeEach(function (): void {
     $this->user = User::factory()->create();
     $this->task = Task::factory()->create();
     $this->checklistItem = ChecklistItem::factory()->create([
-        "label" => "Original Checklist Item",
-        "completed" => 1,
-        "task_id" => $this->task->id,
+        'label' => 'Original Checklist Item',
+        'completed' => 1,
+        'task_id' => $this->task->id,
     ]);
 
     // Arrange a Personal Access Token for the user
-    $token = $this->user->createToken("test-token")->plainTextToken;
+    $token = $this->user->createToken('test-token')->plainTextToken;
     $this->withToken($token);
 
     // Arrange a non existant ULID for the missing resource tests
@@ -29,12 +29,12 @@ beforeEach(function (): void {
 });
 
 it(
-    "fails a request when data to create a checklist item fails validation",
+    'fails a request when data to create a checklist item fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->postJson("/api/v1/checklist-items", [])->assertUnprocessable();
+        $this->postJson('/api/v1/checklist-items', [])->assertUnprocessable();
 
         // Assert the job was not run
         Bus::assertNotDispatched(CreateNewChecklistItem::class);
@@ -42,17 +42,17 @@ it(
 );
 
 it(
-    "fails a request when data to update a checklist item fails validation",
+    'fails a request when data to update a checklist item fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
         $this->putJson(
-            "/api/v1/checklist-items/" . $this->checklistItem->getKey(),
+            '/api/v1/checklist-items/'.$this->checklistItem->getKey(),
             [
-                "label" => 1,
-                "completed" => 2,
-                "task_id" => 3,
+                'label' => 1,
+                'completed' => 2,
+                'task_id' => 3,
             ],
         )->assertUnprocessable();
 
@@ -66,28 +66,28 @@ it(
     function (): void {
         // Act and Assert that the HTTP response was 404
         $this->getJson(
-            "/api/v1/checklist-items/" . $this->nonExistentUlid,
+            '/api/v1/checklist-items/'.$this->nonExistentUlid,
         )->assertNotFound();
         $this->putJson(
-            "/api/v1/checklist-items/" . $this->nonExistentUlid,
+            '/api/v1/checklist-items/'.$this->nonExistentUlid,
         )->assertNotFound();
         $this->deleteJson(
-            "/api/v1/checklist-items/" . $this->nonExistentUlid,
+            '/api/v1/checklist-items/'.$this->nonExistentUlid,
         )->assertNotFound();
     },
 );
 
 it(
-    "requires a Sanctum-authenticated user to view a checklist item",
+    'requires a Sanctum-authenticated user to view a checklist item',
     function (): void {
         // Send request without authorisation header to mimic an unauthenticated user
         $this->withHeaders([
-            "Authorization" => "",
+            'Authorization' => '',
         ]);
 
         // Act and Assert that the HTTP response was 401
         $this->getJson(
-            "/api/v1/checklist-items/" . $this->checklistItem->getKey(),
+            '/api/v1/checklist-items/'.$this->checklistItem->getKey(),
         )->assertUnauthorized();
     },
 );

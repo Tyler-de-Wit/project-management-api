@@ -17,8 +17,8 @@ final readonly class NewTag
     public function toArray(): array
     {
         return [
-            "name" => $this->name,
-            "color" => $this->color,
+            'name' => $this->name,
+            'color' => $this->color,
         ];
     }
 }

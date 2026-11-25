@@ -16,13 +16,13 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 // Get all tasks
-Route::get("/", function (Request $request) {
-    $query = Task::query()->with(["user", "project", "tags"]);
+Route::get('/', function (Request $request) {
+    $query = Task::query()->with(['user', 'project', 'tags']);
 
     // If status is provided in the query string
     // filter the query based on the task's status
-    if ($request->filled("status")) {
-        $query->where("status", $request->string("status")->toString());
+    if ($request->filled('status')) {
+        $query->where('status', $request->string('status')->toString());
     }
 
     $tasks = Pagination::simple($query);
@@ -30,29 +30,29 @@ Route::get("/", function (Request $request) {
     return new PaginatedCollectionResponse(
         data: TaskResource::collection($tasks),
     );
-})->name("index");
+})->name('index');
 
 // Create a new task
-Route::post("/", StoreController::class)->name("store");
+Route::post('/', StoreController::class)->name('store');
 
 // Edit a task
-Route::put("/{task}", UpdateController::class)
-    ->whereUlid("task")
-    ->name("update");
+Route::put('/{task}', UpdateController::class)
+    ->whereUlid('task')
+    ->name('update');
 
 // Get a single task
-Route::get("/{task}", ShowController::class)->whereUlid("task")->name("show");
+Route::get('/{task}', ShowController::class)->whereUlid('task')->name('show');
 
 // Delete a task
-Route::delete("/{task}", DeleteController::class)
-    ->whereUlid("task")
-    ->name("delete");
+Route::delete('/{task}', DeleteController::class)
+    ->whereUlid('task')
+    ->name('delete');
 
 // Get all of a project's tasks
-Route::get("/projects/{project}", function (Project $project) {
+Route::get('/projects/{project}', function (Project $project) {
     $query = $project
         ->tasks()
-        ->with(["user", "project", "tags"])
+        ->with(['user', 'project', 'tags'])
         ->getQuery();
 
     $tasks = Pagination::simple($query);
@@ -61,10 +61,10 @@ Route::get("/projects/{project}", function (Project $project) {
         data: TaskResource::collection($tasks),
     );
 })
-    ->whereUlid("project")
-    ->name("projectTasks");
+    ->whereUlid('project')
+    ->name('projectTasks');
 
 // Sync a task's tags
-Route::put("/{task}/tags", SyncController::class)
-    ->whereUlid("task")
-    ->name("tasks.sync");
+Route::put('/{task}/tags', SyncController::class)
+    ->whereUlid('task')
+    ->name('tasks.sync');
