@@ -31,6 +31,7 @@ beforeEach(function (): void {
     $this->otherProject = Project::factory()->create(['name' => 'Other workspace project']);
     $this->otherTask = Task::factory()->create();
     $this->otherTag = Tag::factory()->create();
+    $this->otherAttachment = Attachment::factory()->create();
 
     // Arrange resources and an access token for the first workspace
     app(WorkspaceContext::class)->set('workspace-1');
@@ -74,6 +75,11 @@ it('rejects foreign relationship identifiers', function (): void {
     $this->putJson('/api/v1/tasks/'.$this->task->getKey().'/tags', [
         'tag_ids' => [$this->otherTag->getKey()],
     ])->assertUnprocessable();
+
+    // Assert foreign attachments cannot be synced to a task
+    $this->putJson('/api/v1/tasks/'.$this->task->getKey().'/attachments', [
+        'attachment_ids' => [$this->otherAttachment->getKey()],
+    ])->assertUnprocessable()->assertJsonValidationErrors(['attachment_ids.0']);
 
     // Assert a milestone cannot reference a foreign project
     $this->postJson('/api/v1/milestones', [

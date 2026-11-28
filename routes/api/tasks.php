@@ -2,7 +2,8 @@
 
 declare(strict_types=1);
 
-use App\Http\Api\Controllers\Tags\SyncController;
+use App\Http\Api\Controllers\Attachments\SyncController as SyncAttachmentsController;
+use App\Http\Api\Controllers\Tags\SyncController as SyncTagsController;
 use App\Http\Api\Controllers\Tasks\DeleteController;
 use App\Http\Api\Controllers\Tasks\ShowController;
 use App\Http\Api\Controllers\Tasks\StoreController;
@@ -65,6 +66,11 @@ Route::get('/projects/{project}', function (Project $project) {
     ->name('projectTasks');
 
 // Sync a task's tags
-Route::put('/{task}/tags', SyncController::class)
+Route::put('/{task}/tags', SyncTagsController::class)
     ->whereUlid('task')
     ->name('tasks.sync');
+
+// Sync a task's attachments
+Route::put('/{task}/attachments', SyncAttachmentsController::class)
+    ->whereUlid('task')
+    ->name('tasks.attachments.sync');

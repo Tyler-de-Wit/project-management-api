@@ -131,6 +131,7 @@ The application provides the following functionality.
 - Update existing attachment records.
 - Delete attachment records.
 - Associate attachments with their relevant tasks.
+- Sync a task's attachments.
 
 ### Data Validation and Database Operations
 
