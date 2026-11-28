@@ -17,20 +17,12 @@ final class DeleteTag implements ShouldQueue
 
     public function handle(): void
     {
-        // Find tasks containing this tag's id
-        $tasks = Task::where('tag_ids', $this->tag->id)->get();
+        // Find tasks by their stored tag IDs, including older associations
+        $tasks = Task::where('tag_ids', $this->tag->getKey())->get();
 
         foreach ($tasks as $task) {
-            // Get the tag ids
-            $tagIds = $task->tag_ids ?? [];
-
-            // Remove this tag's id
-            $tagIds = array_values(array_diff($tagIds, [$this->tag->id]));
-
-            // Update the tag_ids in the tasks table
-            $task->update([
-                'tag_ids' => $tagIds,
-            ]);
+            // Detach only this tag and retain the task's other tags
+            $task->tags()->detach([$this->tag->getKey()]);
         }
 
         // Delete tag from tags table

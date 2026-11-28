@@ -37,7 +37,6 @@ final class UpdateTaskRequest extends FormRequest
             'due_date' => ['sometimes', 'nullable', 'date_format:d-m-Y'],
             'tag_ids' => [
                 'sometimes',
-                'nullable',
                 'array',
             ],
             'tag_ids.*' => [

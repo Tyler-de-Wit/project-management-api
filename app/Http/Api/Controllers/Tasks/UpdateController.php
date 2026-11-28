@@ -21,7 +21,11 @@ final readonly class UpdateController
     {
         defer(
             callback: fn () => $this->bus->dispatch(
-                new UpdateTask(task: $task, payload: $request->payload($task)),
+                new UpdateTask(
+                    task: $task,
+                    payload: $request->payload($task),
+                    syncTags: array_key_exists('tag_ids', $request->validated()),
+                ),
             ),
             name: 'update-task',
         );
