@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use App\Http\Api\Controllers\Attachments\SyncController as SyncAttachmentsController;
+use App\Http\Api\Controllers\Attachments\SyncStatusController as SyncAttachmentsStatusController;
 use App\Http\Api\Controllers\Tags\SyncController as SyncTagsController;
 use App\Http\Api\Controllers\Tasks\DeleteController;
 use App\Http\Api\Controllers\Tasks\ShowController;
@@ -74,3 +75,8 @@ Route::put('/{task}/tags', SyncTagsController::class)
 Route::put('/{task}/attachments', SyncAttachmentsController::class)
     ->whereUlid('task')
     ->name('tasks.attachments.sync');
+
+// Get the status of an attachment sync
+Route::get('/{task}/attachments/{sync}', SyncAttachmentsStatusController::class)
+    ->whereUlid(['task', 'sync'])
+    ->name('tasks.attachments.sync.status');

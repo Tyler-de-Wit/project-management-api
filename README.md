@@ -133,6 +133,8 @@ The application provides the following functionality.
 - Associate attachments with their relevant tasks.
 - Sync a task's attachments.
 
+SyncTaskAttachments statuses are `pending`, `processing`, `retrying`, `completed`, `partially_failed`, and `failed`. Update failures are retried up to three attempts; attachments removed after the request are reported as not found. Identical requests share an active sync, while a different request for the same task receives a `409` until the active sync finishes. Completed changes are retained if some operations fail, and a new sync can be requested afterwards.
+
 ### Data Validation and Database Operations
 
 - Validate incoming requests.
