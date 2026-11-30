@@ -26,15 +26,15 @@ final class AttachmentResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->resource->id,
-            "file_path" => $this->resource->file_path,
-            "uploaded_by" => $this->whenLoaded(
-                "uploadedBy",
-                fn() => $this->uploadedBy === null
+            'id' => $this->resource->id,
+            'file_path' => $this->resource->file_path,
+            'uploaded_by' => $this->whenLoaded(
+                'uploadedBy',
+                fn () => $this->uploadedBy === null
                     ? null
                     : [
-                        "id" => $this->uploadedBy->id,
-                        "name" => $this->uploadedBy->name,
+                        'id' => $this->uploadedBy->id,
+                        'name' => $this->uploadedBy->name,
                     ],
             ),
         ];

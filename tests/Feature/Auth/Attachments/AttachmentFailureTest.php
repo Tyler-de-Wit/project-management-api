@@ -15,18 +15,18 @@ beforeEach(function (): void {
     $this->user = User::factory()->create();
     $this->task = Task::factory()->create();
     $this->attachment = Attachment::factory()->create([
-        "path" => "/attachments/task-spec.pdf",
-        "attachmentable_id" => $this->task->id,
-        "attachmentable_type" => "task",
-        "uploaded_by" => $this->user->id,
-        "disk" => "s3",
-        "original_name" => "task-spec.pdf",
-        "mime_type" => "application/pdf",
-        "size" => 274984,
+        'path' => '/attachments/task-spec.pdf',
+        'attachmentable_id' => $this->task->id,
+        'attachmentable_type' => 'task',
+        'uploaded_by' => $this->user->id,
+        'disk' => 's3',
+        'original_name' => 'task-spec.pdf',
+        'mime_type' => 'application/pdf',
+        'size' => 274984,
     ]);
 
     // Arrange a Personal Access Token for the user
-    $token = $this->user->createToken("test-token")->plainTextToken;
+    $token = $this->user->createToken('test-token')->plainTextToken;
     $this->withToken($token);
 
     // Arrange a non existant ULID for the missing resource tests
@@ -34,12 +34,12 @@ beforeEach(function (): void {
 });
 
 it(
-    "fails a request when data to create a attachment fails validation",
+    'fails a request when data to create a attachment fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->postJson("/api/v1/attachments", [])->assertUnprocessable();
+        $this->postJson('/api/v1/attachments', [])->assertUnprocessable();
 
         // Assert the job was not run
         Bus::assertNotDispatched(CreateNewAttachment::class);
@@ -47,20 +47,20 @@ it(
 );
 
 it(
-    "fails a request when data to update a attachment fails validation",
+    'fails a request when data to update a attachment fails validation',
     function (): void {
         Bus::fake();
 
         // Act and Assert that the HTTP response was 422
-        $this->patchJson("/api/v1/attachments/" . $this->attachment->getKey(), [
-            "path" => 1,
-            "attachmentable_id" => 2,
-            "attachmentable_type" => 3,
-            "uploaded_by" => 4,
-            "disk" => 5,
-            "original_name" => 6,
-            "mime_type" => 7,
-            "size" => "8",
+        $this->patchJson('/api/v1/attachments/'.$this->attachment->getKey(), [
+            'path' => 1,
+            'attachmentable_id' => 2,
+            'attachmentable_type' => 3,
+            'uploaded_by' => 4,
+            'disk' => 5,
+            'original_name' => 6,
+            'mime_type' => 7,
+            'size' => '8',
         ])->assertUnprocessable();
 
         // Assert the job was not run
@@ -73,28 +73,28 @@ it(
     function (): void {
         // Act and Assert that the HTTP response was 404
         $this->getJson(
-            "/api/v1/attachments/" . $this->nonExistentUlid,
+            '/api/v1/attachments/'.$this->nonExistentUlid,
         )->assertNotFound();
         $this->patchJson(
-            "/api/v1/attachments/" . $this->nonExistentUlid,
+            '/api/v1/attachments/'.$this->nonExistentUlid,
         )->assertNotFound();
         $this->deleteJson(
-            "/api/v1/attachments/" . $this->nonExistentUlid,
+            '/api/v1/attachments/'.$this->nonExistentUlid,
         )->assertNotFound();
     },
 );
 
 it(
-    "requires a Sanctum-authenticated user to view a attachment",
+    'requires a Sanctum-authenticated user to view a attachment',
     function (): void {
         // Send request without authorisation header to mimic an unauthenticated user
         $this->withHeaders([
-            "Authorization" => "",
+            'Authorization' => '',
         ]);
 
         // Act and Assert that the HTTP response was 401
         $this->getJson(
-            "/api/v1/attachments/" . $this->attachment->getKey(),
+            '/api/v1/attachments/'.$this->attachment->getKey(),
         )->assertUnauthorized();
     },
 );

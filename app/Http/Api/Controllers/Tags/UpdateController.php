@@ -22,14 +22,14 @@ final readonly class UpdateController
         Tag $tag,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new UpdateTag(tag: $tag, payload: $request->payload($tag)),
             ),
-            name: "update-tag",
+            name: 'update-tag',
         );
 
         return new MessageResponse(
-            "Tag update accepted.",
+            'Tag update accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

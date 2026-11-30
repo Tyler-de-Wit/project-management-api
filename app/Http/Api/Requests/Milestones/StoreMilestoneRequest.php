@@ -26,11 +26,11 @@ final class StoreMilestoneRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "project_id" => ["required", "exists:projects,_id"],
-            "title" => ["required", "string"],
-            "description" => ["required", "string"],
-            "due_date" => ["required", "string", "date_format:Y-m-d"],
-            "completed_at" => ["nullable", "string", "date_format:Y-m-d"],
+            'project_id' => ['required', 'exists:projects,_id'],
+            'title' => ['required', 'string'],
+            'description' => ['required', 'string'],
+            'due_date' => ['required', 'string', 'date_format:Y-m-d'],
+            'completed_at' => ['nullable', 'string', 'date_format:Y-m-d'],
         ];
     }
 
@@ -39,11 +39,11 @@ final class StoreMilestoneRequest extends FormRequest
         $data = $this->validated();
 
         return new NewMilestone(
-            projectId: $data["project_id"],
-            title: (string) $data["title"],
-            description: (string) $data["description"],
-            dueDate: $data["due_date"],
-            completedAt: $data["completed_at"] ?? null,
+            projectId: $data['project_id'],
+            title: (string) $data['title'],
+            description: (string) $data['description'],
+            dueDate: $data['due_date'],
+            completedAt: $data['completed_at'] ?? null,
         );
     }
 }

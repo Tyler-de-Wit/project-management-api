@@ -22,21 +22,21 @@ final readonly class UpdateController
         Task $task,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new UpdateTask(
                     task: $task,
                     payload: $request->payload($task),
                     syncTags: array_key_exists(
-                        "tag_ids",
+                        'tag_ids',
                         $request->validated(),
                     ),
                 ),
             ),
-            name: "update-task",
+            name: 'update-task',
         );
 
         return new MessageResponse(
-            "Task update accepted.",
+            'Task update accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

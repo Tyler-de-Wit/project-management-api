@@ -27,20 +27,20 @@ final class StoreChecklistItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "label" => ["required", "string"],
-            "completed" => [
-                "required",
+            'label' => ['required', 'string'],
+            'completed' => [
+                'required',
                 function (
                     string $attribute,
                     mixed $value,
                     Closure $fail,
                 ): void {
-                    if (!in_array($value, [0, 1], true)) {
+                    if (! in_array($value, [0, 1], true)) {
                         $fail("The {$attribute} field must be either 0 or 1.");
                     }
                 },
             ],
-            "task_id" => ["required", "exists:tasks,_id"],
+            'task_id' => ['required', 'exists:tasks,_id'],
         ];
     }
 
@@ -49,9 +49,9 @@ final class StoreChecklistItemRequest extends FormRequest
         $data = $this->validated();
 
         return new NewChecklistItem(
-            label: (string) $data["label"],
-            completed: (int) $data["completed"],
-            taskId: (string) $data["task_id"],
+            label: (string) $data['label'],
+            completed: (int) $data['completed'],
+            taskId: (string) $data['task_id'],
         );
     }
 }

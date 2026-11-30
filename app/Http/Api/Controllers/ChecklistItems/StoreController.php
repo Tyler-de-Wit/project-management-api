@@ -20,16 +20,16 @@ final readonly class StoreController
         StoreChecklistItemRequest $request,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 command: new CreateNewChecklistItem(
                     payload: $request->payload(),
                 ),
             ),
-            name: "create-new-checklist-item",
+            name: 'create-new-checklist-item',
         );
 
         return new MessageResponse(
-            message: "We have accepted your request.",
+            message: 'We have accepted your request.',
             status: Response::HTTP_ACCEPTED,
         );
     }

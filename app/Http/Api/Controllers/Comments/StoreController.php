@@ -19,14 +19,14 @@ final readonly class StoreController
     public function __invoke(StoreCommentRequest $request): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 command: new CreateNewComment(payload: $request->payload()),
             ),
-            name: "create-new-comment",
+            name: 'create-new-comment',
         );
 
         return new MessageResponse(
-            message: "We have accepted your request.",
+            message: 'We have accepted your request.',
             status: Response::HTTP_ACCEPTED,
         );
     }

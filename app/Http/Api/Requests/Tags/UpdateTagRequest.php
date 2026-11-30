@@ -27,8 +27,8 @@ final class UpdateTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["sometimes", "required", "unique:tags", "string"],
-            "color" => ["sometimes", "required", "string"],
+            'name' => ['sometimes', 'required', 'unique:tags', 'string'],
+            'color' => ['sometimes', 'required', 'string'],
         ];
     }
 
@@ -37,8 +37,8 @@ final class UpdateTagRequest extends FormRequest
         $data = $this->validated();
 
         return new NewTag(
-            name: (string) ($data["name"] ?? $tag->name),
-            color: (string) ($data["color"] ?? $tag->color),
+            name: (string) ($data['name'] ?? $tag->name),
+            color: (string) ($data['color'] ?? $tag->color),
         );
     }
 }

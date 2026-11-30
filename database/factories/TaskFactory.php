@@ -19,23 +19,23 @@ final class TaskFactory extends Factory
     {
         // Get a random user to assign the task to
         $randomUser = User::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         // Get a random project to assign the task to
         $randomProject = Project::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         return [
-            "project_id" => $randomProject->id,
-            "assigned_to" => $randomUser->id,
-            "name" => fake()->sentence(3),
-            "description" => fake()->paragraph(3),
-            "status" => fake()->randomElement(["todo", "in_progress", "done"]),
-            "due_date" => fake()
+            'project_id' => $randomProject->id,
+            'assigned_to' => $randomUser->id,
+            'name' => fake()->sentence(3),
+            'description' => fake()->paragraph(3),
+            'status' => fake()->randomElement(['todo', 'in_progress', 'done']),
+            'due_date' => fake()
                 ->optional()
-                ->dateTimeBetween("now", "+3 months"),
+                ->dateTimeBetween('now', '+3 months'),
         ];
     }
 
@@ -46,7 +46,7 @@ final class TaskFactory extends Factory
             $tagIds = Tag::all()
                 ->shuffle()
                 ->take(mt_rand(0, 3))
-                ->pluck("id")
+                ->pluck('id')
                 ->all();
 
             if ($tagIds !== []) {
@@ -57,6 +57,6 @@ final class TaskFactory extends Factory
 
     public function done(): static
     {
-        return $this->state(fn() => ["status" => "done"]);
+        return $this->state(fn () => ['status' => 'done']);
     }
 }

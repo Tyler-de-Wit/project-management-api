@@ -18,25 +18,25 @@ final class Task extends Model
     /** @use HasFactory<TaskFactory> */
     use HasFactory, HasMongoUlidKey;
 
-    protected $connection = "mongodb";
+    protected $connection = 'mongodb';
 
-    protected $table = "tasks";
+    protected $table = 'tasks';
 
     /**
      * @var list<string>
      */
     protected $fillable = [
-        "project_id",
-        "assigned_to",
-        "name",
-        "description",
-        "status",
-        "due_date",
-        "tag_ids",
+        'project_id',
+        'assigned_to',
+        'name',
+        'description',
+        'status',
+        'due_date',
+        'tag_ids',
     ];
 
     /** @var list<string> */
-    protected $hidden = ["_id"];
+    protected $hidden = ['_id'];
 
     /**
      * @return array<string, string>
@@ -44,7 +44,7 @@ final class Task extends Model
     protected function casts(): array
     {
         return [
-            "due_date" => "date",
+            'due_date' => 'date',
         ];
     }
 
@@ -53,7 +53,7 @@ final class Task extends Model
      */
     public function user(): BelongsTo
     {
-        return $this->belongsTo(User::class, "assigned_to", "_id");
+        return $this->belongsTo(User::class, 'assigned_to', '_id');
     }
 
     /**
@@ -69,7 +69,7 @@ final class Task extends Model
      */
     public function attachments(): MorphMany
     {
-        return $this->morphMany(Attachment::class, "attachmentable");
+        return $this->morphMany(Attachment::class, 'attachmentable');
     }
 
     /**
@@ -85,7 +85,7 @@ final class Task extends Model
      */
     public function comments(): MorphMany
     {
-        return $this->morphMany(Comment::class, "commentable");
+        return $this->morphMany(Comment::class, 'commentable');
     }
 
     /**

@@ -11,7 +11,7 @@ final readonly class ShowController
 {
     public function __invoke(Comment $comment): CommentResource
     {
-        $comment->load(["commentable", "user"]);
+        $comment->load(['commentable', 'user']);
 
         return new CommentResource($comment);
     }

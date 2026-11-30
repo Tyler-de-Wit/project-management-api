@@ -27,20 +27,20 @@ final class MilestoneFactory extends Factory
     {
         // Get a random project to assign the milestone to
         $randomProject = Project::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         return [
-            "title" => fake()->sentence(6),
-            "description" => fake()->paragraph(4),
-            "due_date" => fake()
-                ->dateTimeBetween("now", "+3 months")
-                ->format("Y-m-d"),
-            "completed_at" => fake()
+            'title' => fake()->sentence(6),
+            'description' => fake()->paragraph(4),
+            'due_date' => fake()
+                ->dateTimeBetween('now', '+3 months')
+                ->format('Y-m-d'),
+            'completed_at' => fake()
                 ->optional()
-                ->dateTimeBetween("now", "+3 months")
-                ?->format("Y-m-d"),
-            "project_id" => $randomProject->id,
+                ->dateTimeBetween('now', '+3 months')
+                ?->format('Y-m-d'),
+            'project_id' => $randomProject->id,
         ];
     }
 }

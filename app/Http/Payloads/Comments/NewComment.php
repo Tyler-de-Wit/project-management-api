@@ -24,10 +24,10 @@ final readonly class NewComment
     public function toArray(): array
     {
         return [
-            "user_id" => $this->userId,
-            "commentable_id" => $this->commentableId,
-            "commentable_type" => $this->commentableType,
-            "content" => $this->content,
+            'user_id' => $this->userId,
+            'commentable_id' => $this->commentableId,
+            'commentable_type' => $this->commentableType,
+            'content' => $this->content,
         ];
     }
 }

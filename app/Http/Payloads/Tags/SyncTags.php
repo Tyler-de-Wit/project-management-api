@@ -17,7 +17,7 @@ final readonly class SyncTags
     public function toArray(): array
     {
         return [
-            "tag_ids" => $this->tagIds,
+            'tag_ids' => $this->tagIds,
         ];
     }
 }

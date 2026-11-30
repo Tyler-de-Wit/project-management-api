@@ -11,7 +11,7 @@ final readonly class ShowController
 {
     public function __invoke(Milestone $milestone): MilestoneResource
     {
-        $milestone->load(["project"]);
+        $milestone->load(['project']);
 
         return new MilestoneResource($milestone);
     }

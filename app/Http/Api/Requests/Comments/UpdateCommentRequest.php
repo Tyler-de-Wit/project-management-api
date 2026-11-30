@@ -30,7 +30,7 @@ final class UpdateCommentRequest extends FormRequest
     public function rules(): array
     {
         // Get the type
-        $alias = $this->input("commentable_type");
+        $alias = $this->input('commentable_type');
 
         // Test if the type is a string and set the model based on that type
         $modelClass = is_string($alias)
@@ -38,19 +38,19 @@ final class UpdateCommentRequest extends FormRequest
             : null;
 
         return [
-            "commentable_type" => [
-                "sometimes",
-                "required",
-                "string",
+            'commentable_type' => [
+                'sometimes',
+                'required',
+                'string',
                 Rule::in(array_keys(PolymorphicRelations::commentables())),
             ],
-            "commentable_id" => [
-                "sometimes",
-                "required",
-                "ulid",
+            'commentable_id' => [
+                'sometimes',
+                'required',
+                'ulid',
                 Rule::when(
                     $modelClass !== null,
-                    fn() => [
+                    fn () => [
                         Rule::exists(
                             $modelClass,
                             new $modelClass()->getKeyName(),
@@ -58,7 +58,7 @@ final class UpdateCommentRequest extends FormRequest
                     ],
                 ),
             ],
-            "content" => ["sometimes", "required", "string"],
+            'content' => ['sometimes', 'required', 'string'],
         ];
     }
 
@@ -70,10 +70,10 @@ final class UpdateCommentRequest extends FormRequest
 
         return new NewComment(
             userId: $id,
-            commentableId: $data["commentable_id"] ?? $comment->commentable_id,
-            commentableType: (string) ($data["commentable_type"] ??
+            commentableId: $data['commentable_id'] ?? $comment->commentable_id,
+            commentableType: (string) ($data['commentable_type'] ??
                 $comment->commentable_type),
-            content: (string) ($data["content"] ?? $comment->content),
+            content: (string) ($data['content'] ?? $comment->content),
         );
     }
 }

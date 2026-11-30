@@ -19,14 +19,14 @@ final readonly class DeleteController
     public function __invoke(ChecklistItem $checklistItem): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new DeleteChecklistItem(checklistItem: $checklistItem),
             ),
-            name: "delete-checklist-item",
+            name: 'delete-checklist-item',
         );
 
         return new MessageResponse(
-            "Checklist Item delete accepted.",
+            'Checklist Item delete accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

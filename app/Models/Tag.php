@@ -15,17 +15,17 @@ final class Tag extends Model
     /** @use HasFactory<TagFactory> */
     use HasFactory, HasMongoUlidKey;
 
-    protected $connection = "mongodb";
+    protected $connection = 'mongodb';
 
-    protected $table = "tags";
+    protected $table = 'tags';
 
     /**
      * @var list<string>
      */
-    protected $fillable = ["name", "color"];
+    protected $fillable = ['name', 'color'];
 
     /** @var list<string> */
-    protected $hidden = ["_id"];
+    protected $hidden = ['_id'];
 
     /**
      * Get the tasks that belong to this tag.

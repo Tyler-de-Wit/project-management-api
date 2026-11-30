@@ -24,8 +24,8 @@ final class CreatedResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "human" => $this->created_at?->diffForHumans(),
-            "string" => $this->created_at?->toIso8601String(),
+            'human' => $this->created_at?->diffForHumans(),
+            'string' => $this->created_at?->toIso8601String(),
         ];
     }
 }

@@ -22,17 +22,17 @@ final readonly class UpdateController
         ChecklistItem $checklistItem,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new UpdateChecklistItem(
                     checklistItem: $checklistItem,
                     payload: $request->payload($checklistItem),
                 ),
             ),
-            name: "update-checklist-item",
+            name: 'update-checklist-item',
         );
 
         return new MessageResponse(
-            "Checklist Item update accepted.",
+            'Checklist Item update accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

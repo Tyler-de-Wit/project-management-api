@@ -11,7 +11,7 @@ final readonly class ShowController
 {
     public function __invoke(Task $task): TaskResource
     {
-        $task->load(["project", "user", "checklistItems", "tags"]);
+        $task->load(['project', 'user', 'checklistItems', 'tags']);
 
         return new TaskResource($task);
     }

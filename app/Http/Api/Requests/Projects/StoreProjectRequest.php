@@ -26,8 +26,8 @@ final class StoreProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "name" => ["required", "string"],
-            "description" => ["required", "string"],
+            'name' => ['required', 'string'],
+            'description' => ['required', 'string'],
         ];
     }
 
@@ -36,8 +36,8 @@ final class StoreProjectRequest extends FormRequest
         $data = $this->validated();
 
         return new NewProject(
-            name: (string) $data["name"],
-            description: (string) $data["description"],
+            name: (string) $data['name'],
+            description: (string) $data['description'],
         );
     }
 }

@@ -14,17 +14,17 @@ final readonly class NewChecklistItem
 
     /**
      * @return array {
-     *     label: string,
-     *     completed: int,
-     *     task_id: string,
-     * }
+     *               label: string,
+     *               completed: int,
+     *               task_id: string,
+     *               }
      */
     public function toArray(): array
     {
         return [
-            "label" => $this->label,
-            "completed" => $this->completed,
-            "task_id" => $this->taskId,
+            'label' => $this->label,
+            'completed' => $this->completed,
+            'task_id' => $this->taskId,
         ];
     }
 }

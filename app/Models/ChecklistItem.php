@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Models\Concerns\HasMongoUlidKey;
-use App\Models\Task;
 use Database\Factories\ChecklistItemFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -16,23 +15,23 @@ final class ChecklistItem extends Model
     /** @use HasFactory<ChecklistItemFactory> */
     use HasFactory, HasMongoUlidKey;
 
-    protected $connection = "mongodb";
+    protected $connection = 'mongodb';
 
-    protected $table = "checklist_items";
+    protected $table = 'checklist_items';
 
     /**
      * @var list<string>
      */
-    protected $fillable = ["label", "completed", "task_id"];
+    protected $fillable = ['label', 'completed', 'task_id'];
 
     /** @var list<string> */
-    protected $hidden = ["_id"];
+    protected $hidden = ['_id'];
 
     /**
      * Get the task that this checklist item belongs to.
      */
     public function task(): BelongsTo
     {
-        return $this->belongsTo(Task::class, "task_id", "_id");
+        return $this->belongsTo(Task::class, 'task_id', '_id');
     }
 }

@@ -28,29 +28,29 @@ final class AttachmentFactory extends Factory
     {
         // Get a random task to assign the attachment to
         $randomTask = Task::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         // Get a random user to assign the attachment to
         $randomUser = User::raw(function ($collection) {
-            return $collection->aggregate([['$sample' => ["size" => 1]]]);
+            return $collection->aggregate([['$sample' => ['size' => 1]]]);
         })->first();
 
         // Generate a random file extension for the attachment
         $randomFileExtension = fake()->fileExtension();
 
         // Generate a random file name for the attachment
-        $randomFileName = fake()->word() . "." . $randomFileExtension;
+        $randomFileName = fake()->word().'.'.$randomFileExtension;
 
         return [
-            "path" => "/attachments" . "/" . $randomFileName,
-            "attachmentable_id" => $randomTask->id,
-            "attachmentable_type" => "task",
-            "uploaded_by" => $randomUser->id,
-            "disk" => "s3",
-            "original_name" => $randomFileName,
-            "mime_type" => "application/" . $randomFileExtension,
-            "size" => fake()->numberBetween(100, 999999),
+            'path' => '/attachments'.'/'.$randomFileName,
+            'attachmentable_id' => $randomTask->id,
+            'attachmentable_type' => 'task',
+            'uploaded_by' => $randomUser->id,
+            'disk' => 's3',
+            'original_name' => $randomFileName,
+            'mime_type' => 'application/'.$randomFileExtension,
+            'size' => fake()->numberBetween(100, 999999),
         ];
     }
 }

@@ -25,18 +25,18 @@ final class TagFactory extends Factory
     public function definition(): array
     {
         return [
-            "name" => fake()->sentence(3),
-            "color" => fake()->randomElement([
-                "red",
-                "orange",
-                "yellow",
-                "green",
-                "blue",
-                "purple",
-                "pink",
-                "gray",
-                "black",
-                "white",
+            'name' => fake()->sentence(3),
+            'color' => fake()->randomElement([
+                'red',
+                'orange',
+                'yellow',
+                'green',
+                'blue',
+                'purple',
+                'pink',
+                'gray',
+                'black',
+                'white',
             ]),
         ];
     }

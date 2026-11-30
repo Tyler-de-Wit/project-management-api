@@ -19,14 +19,14 @@ final readonly class DeleteController
     public function __invoke(Milestone $milestone): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new DeleteMilestone(milestone: $milestone),
             ),
-            name: "delete-milestone",
+            name: 'delete-milestone',
         );
 
         return new MessageResponse(
-            "Milestone delete accepted.",
+            'Milestone delete accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

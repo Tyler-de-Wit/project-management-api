@@ -27,16 +27,16 @@ final class UpdateMilestoneRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "project_id" => ["sometimes", "required", "exists:projects,_id"],
-            "title" => ["sometimes", "required", "string"],
-            "description" => ["sometimes", "required", "string"],
-            "due_date" => [
-                "sometimes",
-                "required",
-                "string",
-                "date_format:Y-m-d",
+            'project_id' => ['sometimes', 'required', 'exists:projects,_id'],
+            'title' => ['sometimes', 'required', 'string'],
+            'description' => ['sometimes', 'required', 'string'],
+            'due_date' => [
+                'sometimes',
+                'required',
+                'string',
+                'date_format:Y-m-d',
             ],
-            "completed_at" => ["nullable", "string", "date_format:Y-m-d"],
+            'completed_at' => ['nullable', 'string', 'date_format:Y-m-d'],
         ];
     }
 
@@ -45,12 +45,12 @@ final class UpdateMilestoneRequest extends FormRequest
         $data = $this->validated();
 
         return new NewMilestone(
-            projectId: $data["project_id"] ?? $milestone->project_id,
-            title: (string) $data["title"] ?? $milestone->title,
-            description: (string) $data["description"] ??
+            projectId: $data['project_id'] ?? $milestone->project_id,
+            title: (string) $data['title'] ?? $milestone->title,
+            description: (string) $data['description'] ??
                 $milestone->description,
-            dueDate: $data["due_date"] ?? $milestone->due_date,
-            completedAt: $data["completed_at"] ?? $milestone->completed_at,
+            dueDate: $data['due_date'] ?? $milestone->due_date,
+            completedAt: $data['completed_at'] ?? $milestone->completed_at,
         );
     }
 }

@@ -22,17 +22,17 @@ final readonly class UpdateController
         Comment $comment,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new UpdateComment(
                     comment: $comment,
                     payload: $request->payload($comment),
                 ),
             ),
-            name: "update-comment",
+            name: 'update-comment',
         );
 
         return new MessageResponse(
-            message: "Comment update accepted.",
+            message: 'Comment update accepted.',
             status: Response::HTTP_ACCEPTED,
         );
     }

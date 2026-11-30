@@ -26,13 +26,13 @@ final class UserResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "email" => [
-                "address" => $this->email,
-                "verified" => is_null($this->email_verified_at) ? false : true,
+            'id' => $this->id,
+            'name' => $this->name,
+            'email' => [
+                'address' => $this->email,
+                'verified' => is_null($this->email_verified_at) ? false : true,
             ],
-            "created" => new CreatedResource($this),
+            'created' => new CreatedResource($this),
         ];
     }
 }

@@ -15,55 +15,55 @@ beforeEach(function (): void {
     $this->user = User::factory()->create();
     $this->task = Task::factory()->create();
     $this->attachment = Attachment::factory()->create([
-        "path" => "/attachments/task-spec.pdf",
-        "attachmentable_id" => $this->task->id,
-        "attachmentable_type" => "task",
-        "uploaded_by" => $this->user->id,
-        "disk" => "s3",
-        "original_name" => "task-spec.pdf",
-        "mime_type" => "application/pdf",
-        "size" => 274984,
+        'path' => '/attachments/task-spec.pdf',
+        'attachmentable_id' => $this->task->id,
+        'attachmentable_type' => 'task',
+        'uploaded_by' => $this->user->id,
+        'disk' => 's3',
+        'original_name' => 'task-spec.pdf',
+        'mime_type' => 'application/pdf',
+        'size' => 274984,
     ]);
 
     // Arrange a Personal Access Token for the user
-    $token = $this->user->createToken("test-token")->plainTextToken;
+    $token = $this->user->createToken('test-token')->plainTextToken;
     $this->withToken($token);
 });
 
-it("accepts a request to create a attachment", function (): void {
+it('accepts a request to create a attachment', function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
-    $this->postJson("/api/v1/attachments", [
-        "path" => "/attachments/new-task-spec.pdf",
-        "attachmentable_id" => $this->task->id,
-        "attachmentable_type" => "task",
-        "uploaded_by" => $this->user->id,
-        "disk" => "s3",
-        "original_name" => "new-task-spec.pdf",
-        "mime_type" => "application/pdf",
-        "size" => 198465,
+    $this->postJson('/api/v1/attachments', [
+        'path' => '/attachments/new-task-spec.pdf',
+        'attachmentable_id' => $this->task->id,
+        'attachmentable_type' => 'task',
+        'uploaded_by' => $this->user->id,
+        'disk' => 's3',
+        'original_name' => 'new-task-spec.pdf',
+        'mime_type' => 'application/pdf',
+        'size' => 198465,
     ])->assertAccepted();
 
     // Assert the job was run
     Bus::assertDispatched(CreateNewAttachment::class);
 });
 
-it("retrieves a list of attachments", function (): void {
+it('retrieves a list of attachments', function (): void {
     // Arrange multiple attachments for the test to use
     Attachment::factory()->count(2)->create();
 
     // Act and Assert that the HTTP response was 200
-    $response = $this->getJson("/api/v1/attachments")->assertOk();
+    $response = $this->getJson('/api/v1/attachments')->assertOk();
 
     // Assert that the response has more than 1 resource
     $this->assertGreaterThan(1, count($response->json()));
 });
 
-it("retrieves an existing attachment", function (): void {
+it('retrieves an existing attachment', function (): void {
     // Act and Assert that the HTTP response was 200
     $this->getJson(
-        "/api/v1/attachments/" . $this->attachment->getKey(),
+        '/api/v1/attachments/'.$this->attachment->getKey(),
     )->assertOk();
 
     // Assert that the attachment exists in the database
@@ -72,31 +72,31 @@ it("retrieves an existing attachment", function (): void {
     )->toBeTrue();
 });
 
-it("accepts a request to update a attachment", function (): void {
+it('accepts a request to update a attachment', function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
-    $this->patchJson("/api/v1/attachments/" . $this->attachment->getKey(), [
-        "path" => "/attachments/updated-task-spec.pdf",
-        "attachmentable_id" => $this->task->id,
-        "attachmentable_type" => "task",
-        "uploaded_by" => $this->user->id,
-        "disk" => "s3",
-        "original_name" => "updated-task-spec.pdf",
-        "mime_type" => "application/pdf",
-        "size" => 173856,
+    $this->patchJson('/api/v1/attachments/'.$this->attachment->getKey(), [
+        'path' => '/attachments/updated-task-spec.pdf',
+        'attachmentable_id' => $this->task->id,
+        'attachmentable_type' => 'task',
+        'uploaded_by' => $this->user->id,
+        'disk' => 's3',
+        'original_name' => 'updated-task-spec.pdf',
+        'mime_type' => 'application/pdf',
+        'size' => 173856,
     ])->assertAccepted();
 
     // Assert the job was run
     Bus::assertDispatched(UpdateAttachment::class);
 });
 
-it("accepts a request to delete a attachment", function (): void {
+it('accepts a request to delete a attachment', function (): void {
     Bus::fake();
 
     // Act and Assert that the HTTP response was 202
     $this->deleteJson(
-        "/api/v1/attachments/" . $this->attachment->getKey(),
+        '/api/v1/attachments/'.$this->attachment->getKey(),
     )->assertAccepted();
 
     // Assert the job was run

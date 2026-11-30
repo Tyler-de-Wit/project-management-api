@@ -26,16 +26,16 @@ final class TaskResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            "id" => $this->id,
-            "name" => $this->name,
-            "description" => $this->description,
-            "status" => $this->status,
-            "due_date" => $this->due_date?->format("d-m-Y"),
-            "created" => new CreatedResource($this),
-            "project" => new ProjectResource($this->whenLoaded("project")),
-            "assigned_to" => new UserResource($this->whenLoaded("user")),
-            "checklist_items" => ChecklistItemResource::collection($this->whenLoaded("checklistItems")),
-            "tags" => TagResource::collection($this->whenLoaded("tags")),
+            'id' => $this->id,
+            'name' => $this->name,
+            'description' => $this->description,
+            'status' => $this->status,
+            'due_date' => $this->due_date?->format('d-m-Y'),
+            'created' => new CreatedResource($this),
+            'project' => new ProjectResource($this->whenLoaded('project')),
+            'assigned_to' => new UserResource($this->whenLoaded('user')),
+            'checklist_items' => ChecklistItemResource::collection($this->whenLoaded('checklistItems')),
+            'tags' => TagResource::collection($this->whenLoaded('tags')),
         ];
     }
 }

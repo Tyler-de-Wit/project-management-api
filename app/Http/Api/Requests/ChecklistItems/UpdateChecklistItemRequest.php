@@ -28,21 +28,21 @@ final class UpdateChecklistItemRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "label" => ["sometimes", "required", "string"],
-            "completed" => [
-                "sometimes",
-                "required",
+            'label' => ['sometimes', 'required', 'string'],
+            'completed' => [
+                'sometimes',
+                'required',
                 function (
                     string $attribute,
                     mixed $value,
                     Closure $fail,
                 ): void {
-                    if (!in_array($value, [0, 1], true)) {
+                    if (! in_array($value, [0, 1], true)) {
                         $fail("The {$attribute} field must be either 0 or 1.");
                     }
                 },
             ],
-            "task_id" => ["sometimes", "required", "exists:tasks,_id"],
+            'task_id' => ['sometimes', 'required', 'exists:tasks,_id'],
         ];
     }
 
@@ -51,9 +51,9 @@ final class UpdateChecklistItemRequest extends FormRequest
         $data = $this->validated();
 
         return new NewChecklistItem(
-            label: (string) ($data["label"] ?? $checklistItem->label),
-            completed: (int) ($data["completed"] ?? $checklistItem->completed),
-            taskId: (string) ($data["task_id"] ?? $checklistItem->task_id),
+            label: (string) ($data['label'] ?? $checklistItem->label),
+            completed: (int) ($data['completed'] ?? $checklistItem->completed),
+            taskId: (string) ($data['task_id'] ?? $checklistItem->task_id),
         );
     }
 }

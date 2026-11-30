@@ -19,14 +19,14 @@ final readonly class DeleteController
     public function __invoke(Project $project): MessageResponse
     {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new DeleteProject(project: $project),
             ),
-            name: "delete-project",
+            name: 'delete-project',
         );
 
         return new MessageResponse(
-            "Project delete accepted.",
+            'Project delete accepted.',
             Response::HTTP_ACCEPTED,
         );
     }

@@ -22,17 +22,17 @@ final readonly class UpdateController
         Project $project,
     ): MessageResponse {
         defer(
-            callback: fn() => $this->bus->dispatch(
+            callback: fn () => $this->bus->dispatch(
                 new UpdateProject(
                     project: $project,
                     payload: $request->payload($project),
                 ),
             ),
-            name: "update-project",
+            name: 'update-project',
         );
 
         return new MessageResponse(
-            "Project update accepted.",
+            'Project update accepted.',
             Response::HTTP_ACCEPTED,
         );
     }
