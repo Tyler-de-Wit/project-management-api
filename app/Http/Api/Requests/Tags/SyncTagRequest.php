@@ -27,7 +27,7 @@ final class SyncTagRequest extends FormRequest
     public function rules(): array
     {
         return [
-            "tag_ids" => ["required", "array", "min:1"],
+            "tag_ids" => ["present", "array"],
             "tag_ids.*" => [
                 "required",
                 "string",
@@ -42,7 +42,7 @@ final class SyncTagRequest extends FormRequest
         $data = $this->validated();
 
         return new SyncTags(
-            tagIds: (array) ($data["tag_ids"] ?? $task->tag_ids),
+            tagIds: $data["tag_ids"],
         );
     }
 }

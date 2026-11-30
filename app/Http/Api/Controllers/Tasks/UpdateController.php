@@ -17,15 +17,27 @@ final readonly class UpdateController
 {
     public function __construct(private Dispatcher $bus) {}
 
-    public function __invoke(UpdateTaskRequest $request, Task $task): MessageResponse
-    {
+    public function __invoke(
+        UpdateTaskRequest $request,
+        Task $task,
+    ): MessageResponse {
         defer(
-            callback: fn () => $this->bus->dispatch(
-                new UpdateTask(task: $task, payload: $request->payload($task)),
+            callback: fn() => $this->bus->dispatch(
+                new UpdateTask(
+                    task: $task,
+                    payload: $request->payload($task),
+                    syncTags: array_key_exists(
+                        "tag_ids",
+                        $request->validated(),
+                    ),
+                ),
             ),
-            name: 'update-task',
+            name: "update-task",
         );
 
-        return new MessageResponse('Task update accepted.', Response::HTTP_ACCEPTED);
+        return new MessageResponse(
+            "Task update accepted.",
+            Response::HTTP_ACCEPTED,
+        );
     }
 }
