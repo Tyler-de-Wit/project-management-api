@@ -11,16 +11,16 @@ final readonly class NewMilestone
         public string $title,
         public string $description,
         public string $dueDate,
-        public string $completedAt,
+        public ?string $completedAt = null,
     ) {}
 
     /**
      * @return array{
-     *     projectId: string,
-     *     name: string,
+     *     project_id: string,
+     *     title: string,
      *     description: string,
-     *     dueDate: string,
-     *     completedAt: string,
+     *     due_date: string,
+     *     completed_at: string|null,
      * }
      */
     public function toArray(): array
